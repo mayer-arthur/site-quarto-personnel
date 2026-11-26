@@ -95,7 +95,7 @@
     "href": "pages/declaration-ia.html#actualisation-du-site-26-novembre-2026",
     "title": "Déclaration d’utilisation de l’IA",
     "section": "Actualisation du site — 26 novembre 2026",
-    "text": "Actualisation du site — 26 novembre 2026\nCodex, deux agents Sources et un agent Quarto ont examiné les nouvelles traces du portfolio et du projet. Les apports retenus sont les cartes des semaines 11 et 12, le filtre Performance, la synthèse du parcours et la présentation de l’actualisation Shiny.\nLes extraits de code ont été rapprochés des scripts. Le comptage de l’instantané CSV a été refait localement en lecture seule. Les exécutions R et les essais de l’application restent des vérifications rapportées dans les dépôts sources. La description de l’historique a été corrigée pour présenter le dernier passage accepté de la journée."
+    "text": "Actualisation du site — 26 novembre 2026\nCodex, deux agents Sources et un agent Quarto ont examiné les nouvelles traces du portfolio et du projet. Les apports retenus sont les cartes des semaines 11 et 12, le filtre Performance, la synthèse du parcours et la présentation de l’actualisation Shiny.\nLes extraits de code ont été rapprochés des scripts. Le comptage de l’instantané CSV a été refait localement en lecture seule. Les exécutions R et les essais de l’application restent des vérifications rapportées dans les dépôts sources. La description de l’historique a été corrigée pour présenter le dernier passage accepté de la journée.\nLa présentation de l’accueil et la conclusion du parcours ont ensuite été corrigées à la demande reçue pour retirer un objectif personnel attribué par Codex. Les textes décrivent les travaux et leur organisation."
   },
   {
     "objectID": "pages/realisations/index.html",
@@ -154,11 +154,11 @@
     "text": "Structurer, tester et mesurer\n\nProjet d’équipe et semaines 10 à 12 · Fiabiliser les traitements\n\nDans le projet d’équipe, ma contribution GitHub Actions porte sur une collecte régulière d’indicateurs d’urgence. Depuis le 15 novembre, l’historique conserve le dernier passage accepté de chaque couple date–région. L’application vérifie ensuite la disponibilité d’un CSV plus récent toutes les 15 minutes pendant son utilisation et conserve le dernier historique valide si le chargement échoue.\nPasser du diagnostic à la correction. Les exercices de semaine 10 examinaient une fonction de départ qui gérait mal certaines valeurs manquantes et certains arguments. En semaine 11, les versions successives de coef_asym corrigent le nombre d’observations après retrait des NA, ajoutent des contrôles d’arguments et distinguent erreurs et avertissements. Le bilan rapporte une exécution complète et des contrôles locaux passants le 18 novembre. Il explique aussi la divergence d’un test historique avec la version de R utilisée.\nVérifier avant d’optimiser. La semaine 12 compare plusieurs méthodes d’addition, de calcul de moyennes et de simulation. Les scripts contrôlent d’abord les résultats, puis conservent les mesures de performance. Pour la simulation, une même graine permet de comparer la boucle et replicate(). Le parallèle utilise des flux distincts et un nombre fixé de travailleurs.\nCe que cette comparaison apporte. Le calcul parallèle a été plus lent pour la petite tâche mesurée. Les temps dépendent de la machine et du protocole, et les mesures concernées excluent le démarrage des processus. Les observations de mémoire et les essais de métaprogrammation complètent cette trace technique pour préparer le bilan final.\nLes essais interactifs du débogueur et la relecture personnelle des résultats restent à poursuivre selon les bilans. Ces traces permettent de préciser les choix et leurs limites sans confondre un contrôle rapporté avec une nouvelle exécution.\nExplorer la collecte GitHub Actions · Retrouver les semaines 11 et 12"
   },
   {
-    "objectID": "pages/parcours.html#continuer-à-gagner-en-autonomie",
-    "href": "pages/parcours.html#continuer-à-gagner-en-autonomie",
+    "objectID": "pages/parcours.html#les-prochaines-étapes",
+    "href": "pages/parcours.html#les-prochaines-étapes",
     "title": "Parcours et compétences",
-    "section": "Continuer à gagner en autonomie",
-    "text": "Continuer à gagner en autonomie\nL’aide de l’IA a accompagné plusieurs de ces travaux et figure dans la déclaration d’utilisation. Mon bilan du Défi 2 indique un objectif qui reste pertinent pour la suite, soit pratiquer les étapes pour pouvoir expliquer les choix et refaire les contrôles avec moins d’aide.\nLa préparation du jalon 3 s’appuie désormais sur les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel et les activités des semaines 13 et 14 restent à documenter."
+    "section": "Les prochaines étapes",
+    "text": "Les prochaines étapes\nLes travaux présentés s’accompagnent de leurs méthodes, de leurs contrôles et de leurs limites. Les usages significatifs de l’IA sont décrits dans la déclaration d’utilisation.\nLa préparation du jalon 3 s’appuie désormais sur les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel et les activités des semaines 13 et 14 restent à documenter."
   },
   {
     "objectID": "index.html",
@@ -168,11 +168,11 @@
     "text": "Arthur Mayer · Université Laval · Automne 2026\n\n\n\nMon parcours dans le cours STT-6230, des premiers exercices en R à la collecte automatisée de données pour le projet d’équipe.\n\nExplorer le cours Voir mes réalisations"
   },
   {
-    "objectID": "index.html#à-propos-de-mon-parcours",
-    "href": "index.html#à-propos-de-mon-parcours",
+    "objectID": "index.html#les-travaux-présentés",
+    "href": "index.html#les-travaux-présentés",
     "title": "Programmer pour la science des données",
-    "section": "À propos de mon parcours",
-    "text": "À propos de mon parcours\nJe suis le cours STT-6230 à l’Université Laval. J’y travaille avec R, Quarto et GitHub pour préparer des données, vérifier des résultats et présenter mes analyses. Avec le projet d’équipe, cette démarche s’étend à la collecte automatisée d’indicateurs d’urgence.\nMon objectif est de gagner en autonomie pour expliquer mes choix techniques et refaire les contrôles avec moins d’aide.\n\nEn ce moment\n\nMise à jour du 26 novembre 2026\n\nLes semaines 11 et 12 sont maintenant documentées, avec le débogage, les exceptions et les comparaisons de performance. La préparation du bilan final est en cours. Dans le projet, l’historique conserve le dernier passage accepté et l’application vérifie les mises à jour GitHub toutes les 15 minutes pendant son utilisation.\nSuivre ma progression dans le cours · Explorer le projet d’équipe"
+    "section": "Les travaux présentés",
+    "text": "Les travaux présentés\nCe site rassemble mes travaux du cours STT-6230 à l’Université Laval. Il présente les exercices réalisés au fil des semaines, les défis, les jalons et le projet d’équipe.\nDeux réalisations mettent en lumière ma démarche et mes choix techniques, l’analyse du Défi 2 et l’automatisation de la collecte et de l’actualisation des données du projet.\n\nEn ce moment\n\nMise à jour du 26 novembre 2026\n\nLes semaines 11 et 12 sont maintenant documentées, avec le débogage, les exceptions et les comparaisons de performance. La préparation du bilan final est en cours. Dans le projet, l’historique conserve le dernier passage accepté et l’application vérifie les mises à jour GitHub toutes les 15 minutes pendant son utilisation.\nSuivre ma progression dans le cours · Explorer le projet d’équipe"
   },
   {
     "objectID": "index.html#du-cours-à-la-pratique",

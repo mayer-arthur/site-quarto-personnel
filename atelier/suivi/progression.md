@@ -54,3 +54,7 @@ Le comptage local de l’historique confirme 800 lignes, 50 dates et aucun doubl
 
 
 Vérifications de cette actualisation terminées. Huit pages générées, douze cartes et sept filtres. Les tests JavaScript couvrent les filtres, leur remise à zéro et les quatre combinaisons de la démonstration de jointure. Les liens, les ancres et les ressources générées ont été contrôlés. La déclaration rendue et le journal IA restent sans nom personnel. Quarto signale encore un refus d’accès lors du nettoyage temporaire après génération. L’ouverture distante de l’application Shiny et l’affichage visuel des pages restent à vérifier.
+
+## 26 novembre 2026 — Présentation corrigée
+
+L’accueil et la conclusion du parcours présentent désormais les travaux et les prochaines étapes. L’objectif personnel non validé a été retiré et les consignes des agents ont été précisées.

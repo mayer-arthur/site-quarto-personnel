@@ -68,3 +68,7 @@ Contrôles terminés. Les huit pages sont générées. Les dix cartes, les cinq 
 
 
 Vérifications de cette actualisation terminées. Huit pages générées, douze cartes et sept filtres. Les tests JavaScript couvrent les filtres, leur remise à zéro et les quatre combinaisons de la démonstration de jointure. Les liens, les ancres et les ressources générées ont été contrôlés. La déclaration rendue et le journal IA restent sans nom personnel. Quarto signale encore un refus d’accès lors du nettoyage temporaire après génération. L’ouverture distante de l’application Shiny et l’affichage visuel des pages restent à vérifier.
+
+## 26 novembre 2026 — Correction de la présentation
+
+À la demande reçue, Codex a retiré l’objectif personnel attribué dans l’accueil et repris dans la conclusion du parcours. La présentation est recentrée sur les travaux du cours, les réalisations, les jalons et le projet. Les consignes des agents précisent de ne pas déduire un objectif personnel d’un bilan ponctuel.

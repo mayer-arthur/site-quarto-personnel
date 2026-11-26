@@ -78,8 +78,8 @@ Les essais interactifs du débogueur et la relecture personnelle des résultats 
 
 ::::
 
-## Continuer à gagner en autonomie
+## Les prochaines étapes
 
-L’aide de l’IA a accompagné plusieurs de ces travaux et figure dans la [déclaration d’utilisation](declaration-ia.qmd). Mon bilan du Défi 2 indique un objectif qui reste pertinent pour la suite, soit pratiquer les étapes pour pouvoir expliquer les choix et refaire les contrôles avec moins d’aide.
+Les travaux présentés s’accompagnent de leurs méthodes, de leurs contrôles et de leurs limites. Les usages significatifs de l’IA sont décrits dans la [déclaration d’utilisation](declaration-ia.qmd).
 
 La préparation du jalon 3 s’appuie désormais sur les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel et les activités des semaines 13 et 14 restent à documenter.

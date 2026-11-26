@@ -42,3 +42,6 @@ La démonstration de jointure utilise trois lots et des tarifs fictifs créés p
 Codex, deux agents Sources et un agent Quarto ont examiné les nouvelles traces du portfolio et du projet. Les apports retenus sont les cartes des semaines 11 et 12, le filtre Performance, la synthèse du parcours et la présentation de l’actualisation Shiny.
 
 Les extraits de code ont été rapprochés des scripts. Le comptage de l’instantané CSV a été refait localement en lecture seule. Les exécutions R et les essais de l’application restent des vérifications rapportées dans les dépôts sources. La description de l’historique a été corrigée pour présenter le dernier passage accepté de la journée.
+
+
+La présentation de l’accueil et la conclusion du parcours ont ensuite été corrigées à la demande reçue pour retirer un objectif personnel attribué par Codex. Les textes décrivent les travaux et leur organisation.

@@ -15,4 +15,6 @@ Avant toute écriture, présenter les changements envisagés à Arthur et attend
 
 Les déclarations et les journaux IA emploient des formulations neutres, sans le nom de la personne. Vérifier aussi la page HTML générée et ses éléments communs.
 
+Présenter les travaux, les réalisations et les contributions. Ne pas attribuer d’objectif personnel à partir d’un bilan ponctuel ou d’une déduction de l’agent.
+
 Le site couvre le cours, les défis, les jalons et le projet. Les études de cas retenues sont le Défi 2 et la contribution GitHub Actions documentée dans `GitAction`. Les fichiers publics sont déclarés dans [_quarto.yml](_quarto.yml).
