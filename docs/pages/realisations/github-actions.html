@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>GitHub Actions pour le projet – Mon parcours en science des données</title>
+<title>GitHub Actions et actualisation Shiny – Mon parcours en science des données</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -19,6 +19,40 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -145,10 +179,15 @@ ul.task-list li input[type="checkbox"] {
    
   <ul>
   <li><a href="#contexte-et-contribution" id="toc-contexte-et-contribution" class="nav-link active" data-scroll-target="#contexte-et-contribution">Contexte et contribution</a></li>
-  <li><a href="#de-la-collecte-au-csv" id="toc-de-la-collecte-au-csv" class="nav-link" data-scroll-target="#de-la-collecte-au-csv">De la collecte au CSV</a></li>
-  <li><a href="#justification-technique" id="toc-justification-technique" class="nav-link" data-scroll-target="#justification-technique">Justification technique</a></li>
-  <li><a href="#validation-et-limite" id="toc-validation-et-limite" class="nav-link" data-scroll-target="#validation-et-limite">Validation et limite</a></li>
-  <li><a href="#trace-du-projet" id="toc-trace-du-projet" class="nav-link" data-scroll-target="#trace-du-projet">Trace du projet</a></li>
+  <li><a href="#de-la-collecte-à-lapplication" id="toc-de-la-collecte-à-lapplication" class="nav-link" data-scroll-target="#de-la-collecte-à-lapplication">De la collecte à l’application</a></li>
+  <li><a href="#justification-technique" id="toc-justification-technique" class="nav-link" data-scroll-target="#justification-technique">Justification technique</a>
+  <ul class="collapse">
+  <li><a href="#choisir-une-observation-quotidienne" id="toc-choisir-une-observation-quotidienne" class="nav-link" data-scroll-target="#choisir-une-observation-quotidienne">Choisir une observation quotidienne</a></li>
+  <li><a href="#valider-avant-de-remplacer" id="toc-valider-avant-de-remplacer" class="nav-link" data-scroll-target="#valider-avant-de-remplacer">Valider avant de remplacer</a></li>
+  </ul></li>
+  <li><a href="#contrôles-de-linstantané-du-26-novembre" id="toc-contrôles-de-linstantané-du-26-novembre" class="nav-link" data-scroll-target="#contrôles-de-linstantané-du-26-novembre">Contrôles de l’instantané du 26 novembre</a></li>
+  <li><a href="#validation-de-lactualisation" id="toc-validation-de-lactualisation" class="nav-link" data-scroll-target="#validation-de-lactualisation">Validation de l’actualisation</a></li>
+  <li><a href="#traces-de-cette-contribution" id="toc-traces-de-cette-contribution" class="nav-link" data-scroll-target="#traces-de-cette-contribution">Traces de cette contribution</a></li>
   </ul>
 </nav>
     </div>
@@ -157,8 +196,8 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">GitHub Actions pour le projet</h1>
-<p class="subtitle lead">Construire un historique des urgences à partir de relevés réguliers</p>
+<h1 class="title">GitHub Actions et actualisation Shiny</h1>
+<p class="subtitle lead">Collecter, valider et transmettre les données à l’application</p>
 </div>
 
 
@@ -177,34 +216,91 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="contexte-et-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="contexte-et-contribution">Contexte et contribution</h2>
-<p>Pour le projet d’équipe, j’ai travaillé sur la collecte automatisée d’indicateurs d’urgence à partir d’Index Santé. Le workflow GitHub Actions lance un script R qui recueille trois indicateurs par région, soit la durée en salle d’attente, la durée sur civière et le taux d’occupation.</p>
+<p>Pour le projet d’équipe, j’ai construit la collecte automatisée d’indicateurs d’urgence à partir d’Index Santé. Le script R recueille la durée en salle d’attente, la durée sur civière et le taux d’occupation pour 16 régions.</p>
+<p>Ma contribution comprend maintenant le workflow principal GitHub Actions, le script de collecte, un prototype d’actualisation, son intégration dans Shiny et deux notes Quarto qui expliquent cette chaîne.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/visuels/github-actions.svg" class="realisation-visuel img-fluid figure-img"></p>
-<figcaption>Le workflow déclenche le script R, qui alimente l’historique. Le CSV est enregistré dans Git lorsqu’il change.</figcaption>
+<figcaption>GitHub Actions déclenche la collecte. Le dernier relevé accepté alimente l’historique versionné, que Shiny vérifie régulièrement en conservant un cache valide.</figcaption>
 </figure>
 </div>
 </section>
-<section id="de-la-collecte-au-csv" class="level2">
-<h2 class="anchored" data-anchor-id="de-la-collecte-au-csv">De la collecte au CSV</h2>
+<section id="de-la-collecte-à-lapplication" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-collecte-à-lapplication">De la collecte à l’application</h2>
 <ol type="1">
-<li>Le workflow peut être lancé manuellement et prévoit trois passages quotidiens, à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto.</li>
-<li>Le script R récupère les indicateurs et conserve la première observation par couple date de collecte et région.</li>
+<li>Le workflow peut être lancé manuellement et prévoit trois passages quotidiens, à <strong>3 h 55, 11 h 55 et 20 h 55</strong>, heure de Toronto.</li>
+<li>Le script rejette une collecte entièrement vide, puis place les nouvelles données avant l’historique. Après dédoublonnage, <strong>le dernier passage accepté de la journée est conservé pour chaque région</strong>.</li>
 <li>Le workflow ajoute uniquement le CSV historique à l’index Git et crée un commit si son contenu a changé.</li>
+<li>Shiny consulte le CSV GitHub à l’ouverture et toutes les <strong>15 minutes</strong> pendant l’utilisation. Une copie locale initialise les données et le dernier historique valide est conservé si une actualisation échoue.</li>
 </ol>
 </section>
 <section id="justification-technique" class="level2">
 <h2 class="anchored" data-anchor-id="justification-technique">Justification technique</h2>
-<p>La clé <strong>date–région</strong> fixe une unité simple pour une analyse quotidienne. Trois passages offrent plusieurs occasions de collecter, mais le CSV quotidien conserve une seule observation par région. Une clé avec horodatage conserverait les variations au cours de la journée et permettrait de comparer les passages. Elle demanderait une règle supplémentaire pour résumer ou comparer ces relevés à l’échelle quotidienne.</p>
+<section id="choisir-une-observation-quotidienne" class="level3">
+<h3 class="anchored" data-anchor-id="choisir-une-observation-quotidienne">Choisir une observation quotidienne</h3>
+<p>La clé <strong>date–région</strong> maintient une unité simple pour l’analyse quotidienne. La correction du 15 novembre a changé l’ordre de fusion des tables pour privilégier le relevé le plus récent accepté.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  nouvelles_donnees,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  historique_ancien</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Le retrait des doublons conserve ensuite la première occurrence de chaque clé dans cette table fusionnée. L’ordre de fusion détermine donc le relevé retenu. Un historique horodaté de tous les passages permettrait d’examiner les variations intrajournalières, avec une règle supplémentaire pour les agréger.</p>
 </section>
-<section id="validation-et-limite" class="level2">
-<h2 class="anchored" data-anchor-id="validation-et-limite">Validation et limite</h2>
-<p>Une inspection du CSV local lors de la préparation du site a trouvé <strong>400 lignes sur 25 jours</strong>, du 8 octobre au 1er novembre 2026, avec <strong>16 régions par jour</strong> et <strong>aucun doublon</strong> sur la clé date–région. Les trois indicateurs étaient manquants pour les 25 lignes d’une région. L’effectif attendu confirme la couverture des lignes, tandis qu’un contrôle des valeurs manquantes mesure la complétude des indicateurs.</p>
-<p>Cette inspection porte sur un instantané du CSV. Les horaires correspondent à la configuration du workflow et aucune collecte distante n’a été déclenchée pour ce contrôle.</p>
+<section id="valider-avant-de-remplacer" class="level3">
+<h3 class="anchored" data-anchor-id="valider-avant-de-remplacer">Valider avant de remplacer</h3>
+<p>Le module Shiny valide le schéma du CSV, les dates, les régions attendues et l’unicité de la clé. Il rejette les mesures négatives ou non finies hors valeurs manquantes, et demande 16 régions pour la dernière journée avec au moins un indicateur numérique renseigné dans cette journée.</p>
+<p>Avant de remplacer les données affichées, il vérifie aussi que l’historique reçu ne recule pas dans le temps et ne perd aucune clé existante. En cas d’erreur, le cache reste utilisable. Le bouton manuel et les consultations automatiques partagent également une limitation des requêtes dans un même processus Shiny.</p>
 </section>
-<section id="trace-du-projet" class="level2">
-<h2 class="anchored" data-anchor-id="trace-du-projet">Trace du projet</h2>
-<p>Le guide « Explication de la collecte » dans <code>GitAction</code> documente le script R et son workflow. Le commit <code>9be82a3</code> du 1er novembre retrace la révision du script et du guide.</p>
+</section>
+<section id="contrôles-de-linstantané-du-26-novembre" class="level2">
+<h2 class="anchored" data-anchor-id="contrôles-de-linstantané-du-26-novembre">Contrôles de l’instantané du 26 novembre</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Contrôle local</th>
+<th>Constat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nombre de lignes</td>
+<td>800</td>
+</tr>
+<tr class="even">
+<td>Période de collecte</td>
+<td>Du 8 octobre au 26 novembre 2026, soit 50 dates</td>
+</tr>
+<tr class="odd">
+<td>Couverture des lignes</td>
+<td>16 régions par date</td>
+</tr>
+<tr class="even">
+<td>Unicité de la clé date–région</td>
+<td>Aucun doublon</td>
+</tr>
+<tr class="odd">
+<td>Complétude des mesures</td>
+<td>Les trois indicateurs sont manquants pour les 50 lignes de Mauricie et Centre-du-Québec</td>
+</tr>
+</tbody>
+</table>
+<p>Le rejet des collectes entièrement vides protège l’historique contre un échec global d’extraction. La couverture des lignes et la complétude des indicateurs demandent des contrôles distincts, car un relevé partiellement renseigné peut être accepté.</p>
+</section>
+<section id="validation-de-lactualisation" class="level2">
+<h2 class="anchored" data-anchor-id="validation-de-lactualisation">Validation de l’actualisation</h2>
+<p>La fiche de validation du projet rapporte des essais locaux le <strong>25 novembre</strong>, dont l’actualisation des graphiques et tableaux, une panne simulée et le filtre régional. Le script de test est conservé avec l’application. Pendant cette mise à jour du site, le contrôle porte sur les fichiers et l’instantané CSV local.</p>
+</section>
+<section id="traces-de-cette-contribution" class="level2">
+<h2 class="anchored" data-anchor-id="traces-de-cette-contribution">Traces de cette contribution</h2>
+<ul>
+<li>Le guide du dossier GitAction explique le script et son workflow.</li>
+<li>La note Quarto du dossier Application explique la lecture GitHub et l’actualisation de Shiny.</li>
+<li>Les commits <code>9e0cd4b</code> du 15 novembre, <code>86af8c5</code> du 23 novembre et <code>ca86eb2</code> du 26 novembre retracent les évolutions de la collecte, de l’intégration et de la documentation.</li>
+</ul>
+<p><a href="../../pages/projet.html">Explorer le projet d’équipe</a>.</p>
 
 
 </section>

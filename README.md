@@ -2,7 +2,7 @@
 
 Site du cours STT-6230 à l’Université Laval, automne 2026. La page [Le cours](pages/cours.qmd) rassemble les modules, les défis, les jalons et le projet. Les deux réalisations sont le [Défi 2](pages/realisations/defi-2.qmd) et la [collecte GitHub Actions](pages/realisations/github-actions.qmd).
 
-La page [Parcours](pages/parcours.qmd) présente quatre étapes d’apprentissage. Le cours présente les semaines 1 à 10 dans des cartes filtrables avec extraits de code et traces. Le [projet d’équipe](pages/projet.qmd) dispose d’un parcours visuel.
+La page [Parcours](pages/parcours.qmd) présente quatre étapes d’apprentissage. Le cours présente les semaines 1 à 12 dans des cartes filtrables avec extraits de code et traces. Le [projet d’équipe](pages/projet.qmd) dispose d’un parcours visuel, actualisé avec la collecte corrigée et le cache Shiny. Le filtre Performance donne accès aux comparaisons de semaine 12.
 
 Le site est publié sur [GitHub Pages](https://mayer-arthur.github.io/site-quarto-personnel/). Pour le mettre à jour, régénérer `docs/`, puis inclure les sources et le rendu dans le commit et le push.
 
@@ -54,6 +54,14 @@ Les dépôts voisins du portfolio et du projet servent de sources en lecture seu
 
 ## Remise à préparer
 
-Renseigner l’adresse publique, le dépôt source et le commit à évaluer après publication. Les deux réalisations sont identifiées en haut de cette page. Le gabarit local indique le mercredi 16 décembre 2026 à 23 h 55. [Consignes du site personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html).
+Renseigner l’adresse publique, le dépôt source et le commit à évaluer après publication. Les deux réalisations sont identifiées en haut de cette page. Le gabarit local indique le mercredi 16 décembre 2026 à 23 h 55. Les semaines 13 et 14 et le bilan personnel restent à documenter avant la remise. [Consignes du site personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html).
 
 Si Quarto affiche une erreur concernant `template.patched`, définir TEMP et TMP pour le processus de rendu dans un dossier temporaire du dépôt permet de contourner le problème observé sur ce poste. Le rendu du 13 novembre a abouti ainsi. Quarto a toutefois signalé un refus d’accès lors du nettoyage de certains fichiers temporaires.
+
+## État au 26 novembre 2026
+
+Les cartes couvrent les douze semaines documentées dans le portfolio. Les nouvelles traces portent sur le débogage, les exceptions, les comparaisons de performance, le calcul parallèle et la métaprogrammation. Le plan du jalon 3 est en préparation.
+
+Le volet projet explique désormais la conservation du dernier relevé accepté de chaque journée et l’actualisation de Shiny à partir de GitHub, avec un cache de secours. L’instantané local examiné compte 800 lignes sur 50 dates. Les essais de l’application sont rapportés d’après la fiche de validation du 25 novembre.
+
+La mise à jour du site relève de la lecture et de la synthèse des sources. Les scripts R du portfolio, la collecte et l’application ne sont pas exécutés par un rendu de ces pages. Les données du projet restent dans leur dépôt d’origine.

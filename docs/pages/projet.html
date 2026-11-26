@@ -179,7 +179,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#le-parcours-des-données" id="toc-le-parcours-des-données" class="nav-link active" data-scroll-target="#le-parcours-des-données">Le parcours des données</a></li>
-  <li><a href="#quelques-repères" id="toc-quelques-repères" class="nav-link" data-scroll-target="#quelques-repères">Quelques repères</a></li>
+  <li><a href="#vérifications-documentées" id="toc-vérifications-documentées" class="nav-link" data-scroll-target="#vérifications-documentées">Vérifications documentées</a></li>
+  <li><a href="#les-dernières-étapes-du-projet" id="toc-les-dernières-étapes-du-projet" class="nav-link" data-scroll-target="#les-dernières-étapes-du-projet">Les dernières étapes du projet</a></li>
   </ul>
 </nav>
     </div>
@@ -189,7 +190,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Le projet d’équipe</h1>
-<p class="subtitle lead">Des données de santé publique à leur exploration</p>
+<p class="subtitle lead">De la collecte automatisée à une application qui actualise ses données</p>
 </div>
 
 
@@ -206,49 +207,58 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Le projet rapproche deux volets, les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Voici le parcours des données et la place de ma contribution dans le travail collectif.</p>
+<p>Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Les dernières semaines ont relié la collecte GitHub Actions à l’actualisation des graphiques et tableaux dans Shiny.</p>
+<p><a href="https://ninivecv.shinyapps.io/appShiny/">Accéder à l’application de l’équipe</a></p>
 <section id="le-parcours-des-données" class="level2">
 <h2 class="anchored" data-anchor-id="le-parcours-des-données">Le parcours des données</h2>
 <div class="projet-parcours" role="list">
 <section id="les-sources" class="level3 projet-etape" role="listitem">
 <h3 class="anchored" data-anchor-id="les-sources">Les sources</h3>
-<p>Le volet chirurgie utilise un CSV de Données Québec sur les listes d’attente. Le volet urgences repose sur des relevés d’indicateurs d’Index Santé.</p>
+<p>Le volet chirurgie utilise un CSV de Données Québec sur les listes d’attente. Le volet urgences repose sur des relevés d’indicateurs d’Index Santé. L’application rapproche ces deux volets dans des onglets distincts.</p>
 </section>
 <section id="la-collecte-des-urgences" class="level3 projet-etape" role="listitem">
 <h3 class="anchored" data-anchor-id="la-collecte-des-urgences">La collecte des urgences</h3>
-<p>GitHub Actions déclenche le script R selon les horaires configurés ou sur lancement manuel. Cette étape alimente le volet urgences.</p>
-<p><strong>Ma contribution</strong> porte sur cette collecte et la gestion du dépôt. Le guide de référence est celui du dossier GitAction.</p>
+<p>Le workflow principal GitHub Actions lance le script R manuellement ou à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto.</p>
+<p>Depuis la révision du 15 novembre, un passage entièrement dépourvu d’indicateurs numériques est rejeté avant la modification de l’historique. Certaines mesures régionales peuvent toutefois rester manquantes.</p>
+<p><strong>Ma contribution</strong> comprend le workflow principal, le script de collecte et sa documentation dans le dossier GitAction.</p>
 </section>
-<section id="lhistorique-et-les-contrôles" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="lhistorique-et-les-contrôles">L’historique et les contrôles</h3>
-<p>Le script conserve la première observation de chaque couple date–région. Les contrôles de doublons et de valeurs manquantes servent à examiner la structure et la complétude du CSV.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> historique <span class="sc">|&gt;</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">distinct</span>(</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    date_collecte,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>    region,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">.keep_all =</span> <span class="cn">TRUE</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><em>Extrait du script de collecte. La table historique est préparée dans les étapes précédentes.</em></p>
-<p><a href="../pages/realisations/github-actions.html">Voir les choix techniques de la collecte</a></p>
+<section id="lhistorique-quotidien" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="lhistorique-quotidien">L’historique quotidien</h3>
+<p>Le script place les nouvelles données avant l’historique, puis conserve une ligne par date et région. <strong>Le dernier passage accepté remplace ainsi le relevé précédent de la même journée.</strong> Les journées antérieures sont conservées.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  nouvelles_donnees,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  historique_ancien</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><em>Extrait du script de collecte, dans le cas où un historique existe déjà. Le retrait des doublons intervient ensuite sur la clé date–région.</em></p>
+<p>Le workflow enregistre le CSV sur GitHub lorsque son contenu change. <a href="../pages/realisations/github-actions.html">Voir les choix techniques et les contrôles</a>.</p>
 </section>
-<section id="la-préparation-des-résultats" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="la-préparation-des-résultats">La préparation des résultats</h3>
-<p>Les scripts du projet préparent les tableaux et les graphiques par région pour les deux volets. L’intégration de ces résultats relève du travail d’équipe.</p>
+<section id="lactualisation-de-shiny" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="lactualisation-de-shiny">L’actualisation de Shiny</h3>
+<p>L’application démarre avec une copie locale validée. Elle consulte ensuite le CSV sur GitHub à l’ouverture et toutes les 15 minutes pendant l’utilisation. Un bouton permet aussi de demander une actualisation.</p>
+<p>Le module vérifie les colonnes, les dates, les régions, les doublons et les indicateurs. En cas de panne ou de fichier rejeté, les dernières données valides restent disponibles.</p>
+<p><strong>Ma contribution</strong> s’est étendue au prototype app-test, à l’intégration de cette actualisation, aux tests associés et à une deuxième note Quarto sur l’automatisation.</p>
 </section>
-<section id="lexploration-avec-shiny" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="lexploration-avec-shiny">L’exploration avec Shiny</h3>
-<p>L’application lit les données préparées pour proposer une exploration par région. Le code prévoit des messages lorsque certains scripts nécessaires sont absents ou incomplets. Cette présentation décrit les fichiers inspectés dans le dépôt, sans annoncer une application déployée.</p>
+<section id="lexploration-des-résultats" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="lexploration-des-résultats">L’exploration des résultats</h3>
+<p>Les scripts de visualisation alimentent les graphiques et tableaux régionaux. L’onglet Chirurgies permet notamment de comparer deux régions. Pour les urgences, les mesures indisponibles sont signalées et les régions restent présentes dans les tableaux.</p>
+<p>Le développement de l’application et des visualisations relève du travail d’équipe. J’ai également créé la feuille de style de l’application principale, avec sa palette bleue et blanche et sa présentation adaptée aux écrans d’ordinateur et de téléphone.</p>
 </section>
 </div>
 </section>
-<section id="quelques-repères" class="level2">
-<h2 class="anchored" data-anchor-id="quelques-repères">Quelques repères</h2>
+<section id="vérifications-documentées" class="level2">
+<h2 class="anchored" data-anchor-id="vérifications-documentées">Vérifications documentées</h2>
+<p>La fiche de validation du projet rapporte un essai local le <strong>25 novembre 2026</strong>, sous macOS 15.6.1 et R 4.3.2. Les deux onglets, la comparaison régionale, l’actualisation, la gestion d’une panne et le filtre régional ont été examinés. Le test d’actualisation rapporte la mise à jour des graphiques et des tableaux.</p>
+<p>Le lien de l’application figure dans la documentation de l’équipe. Sa disponibilité distante reste à vérifier depuis cette mise à jour du site.</p>
+</section>
+<section id="les-dernières-étapes-du-projet" class="level2">
+<h2 class="anchored" data-anchor-id="les-dernières-étapes-du-projet">Les dernières étapes du projet</h2>
 <ul>
-<li><strong>7 octobre 2026</strong> — proposition du projet et répartition initiale des responsabilités.</li>
-<li><strong>30 octobre 2026</strong> — première version de l’application Shiny dans l’historique local.</li>
-<li><strong>1er novembre 2026</strong> — révision du script de collecte et de son guide.</li>
+<li><strong>15 novembre</strong> — révision de la collecte pour conserver le dernier passage accepté et rejeter les relevés entièrement vides.</li>
+<li><strong>23 novembre</strong> — intégration de l’actualisation GitHub, du cache et des tests dans l’application principale.</li>
+<li><strong>25 novembre</strong> — consignation des essais de l’application et de son actualisation.</li>
+<li><strong>26 novembre</strong> — mise à jour des contributions et de la documentation de l’automatisation.</li>
 </ul>
-<p>Les résultats du projet évoluent avec les prochains livrables. <a href="../pages/cours.html#le-projet-déquipe">Retrouver le projet dans le parcours du cours</a>.</p>
+<p>La finalisation du projet se poursuit avec les prochains livrables et le bilan d’équipe. <a href="../pages/cours.html#le-projet-déquipe">Retrouver le projet dans le parcours du cours</a>.</p>
 
 
 </section>

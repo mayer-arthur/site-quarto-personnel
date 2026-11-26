@@ -30,10 +30,10 @@ Mon objectif est de gagner en autonomie pour expliquer mes choix techniques et r
 ### En ce moment
 
 ::: {.actualite-date}
-Mise à jour du 13 novembre 2026
+Mise à jour du 26 novembre 2026
 :::
 
-La semaine 10 est terminée. Elle complète mon parcours avec les objets R et les tests. Je prépare aussi la présentation de ma contribution GitHub Actions au projet.
+Les semaines 11 et 12 sont maintenant documentées, avec le débogage, les exceptions et les comparaisons de performance. La préparation du bilan final est en cours. Dans le projet, l’historique conserve le dernier passage accepté et l’application vérifie les mises à jour GitHub toutes les 15 minutes pendant son utilisation.
 
 [Suivre ma progression dans le cours](pages/cours.qmd) · [Explorer le projet d’équipe](pages/projet.qmd)
 :::

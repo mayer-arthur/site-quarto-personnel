@@ -56,19 +56,24 @@ Le rapport sur les séismes m’a amené à réunir les données, le script et l
 :::
 
 ::: {.parcours-etape}
-## Structurer et automatiser
+## Structurer, tester et mesurer
 
 ::: {.parcours-repere}
-Projet d’équipe et semaine 10 · Collecter et tester
+Projet d’équipe et semaines 10 à 12 · Fiabiliser les traitements
 :::
 
-Dans le projet d’équipe, ma contribution GitHub Actions porte sur une collecte régulière d’indicateurs d’urgence. Le choix de conserver une observation par date et par région fixe la structure de l’historique et les contrôles à lui appliquer.
+Dans le projet d’équipe, ma contribution GitHub Actions porte sur une collecte régulière d’indicateurs d’urgence. Depuis le 15 novembre, l’historique conserve le dernier passage accepté de chaque couple date–région. L’application vérifie ensuite la disponibilité d’un CSV plus récent toutes les 15 minutes pendant son utilisation et conserve le dernier historique valide si le chargement échoue.
 
-**Un nouveau regard avec la semaine 10.** Les exercices 1 à 8 du laboratoire commun aux modules 10 et 11 abordent les méthodes S3 `print()` et `summary()`, l’exploration d’un objet S4 et la vérification d’un coefficient d’asymétrie. Le calcul manuel, la fonction de référence et la simulation offrent plusieurs moyens d’examiner un résultat. Les tests avec `testthat` mettent aussi en évidence les limites de la fonction de départ, notamment avec les valeurs manquantes et certains arguments.
+**Passer du diagnostic à la correction.** Les exercices de semaine 10 examinaient une fonction de départ qui gérait mal certaines valeurs manquantes et certains arguments. En semaine 11, les versions successives de `coef_asym` corrigent le nombre d’observations après retrait des `NA`, ajoutent des contrôles d’arguments et distinguent erreurs et avertissements. Le bilan rapporte une exécution complète et des contrôles locaux passants le 18 novembre. Il explique aussi la divergence d’un test historique avec la version de R utilisée.
 
-**Ce que je retiens.** Une collecte exige des contrôles sur ce qui est enregistré. Une fonction exige aussi des contrôles sur ses entrées et son comportement. Les échecs des tests de la semaine 10 font partie du diagnostic documenté de la version étudiée.
+**Vérifier avant d’optimiser.** La semaine 12 compare plusieurs méthodes d’addition, de calcul de moyennes et de simulation. Les scripts contrôlent d’abord les résultats, puis conservent les mesures de performance. Pour la simulation, une même graine permet de comparer la boucle et `replicate()`. Le parallèle utilise des flux distincts et un nombre fixé de travailleurs.
 
-[Explorer la collecte GitHub Actions](realisations/github-actions.qmd)
+**Ce que cette comparaison apporte.** Le calcul parallèle a été plus lent pour la petite tâche mesurée. Les temps dépendent de la machine et du protocole, et les mesures concernées excluent le démarrage des processus. Les observations de mémoire et les essais de métaprogrammation complètent cette trace technique pour préparer le bilan final.
+
+Les essais interactifs du débogueur et la relecture personnelle des résultats restent à poursuivre selon les bilans. Ces traces permettent de préciser les choix et leurs limites sans confondre un contrôle rapporté avec une nouvelle exécution.
+
+[Explorer la collecte GitHub Actions](realisations/github-actions.qmd) · [Retrouver les semaines 11 et 12](cours.qmd#explorer-les-semaines)
+
 :::
 
 ::::
@@ -77,4 +82,4 @@ Dans le projet d’équipe, ma contribution GitHub Actions porte sur une collect
 
 L’aide de l’IA a accompagné plusieurs de ces travaux et figure dans la [déclaration d’utilisation](declaration-ia.qmd). Mon bilan du Défi 2 indique un objectif qui reste pertinent pour la suite, soit pratiquer les étapes pour pouvoir expliquer les choix et refaire les contrôles avec moins d’aide.
 
-La suite du cours permettra de prolonger ce parcours avec les prochains exercices, les livrables du projet et le bilan final du portfolio.
+La préparation du jalon 3 s’appuie désormais sur les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel et les activités des semaines 13 et 14 restent à documenter.

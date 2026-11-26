@@ -56,3 +56,15 @@ Vérification terminée. Les sept pages ont été rendues, les 203 liens et ress
 
 
 Contrôles terminés. Les huit pages sont générées. Les dix cartes, les cinq étapes du projet et 323 liens, ancres et ressources ont été vérifiés. Un test JavaScript sous Node avec un DOM simulé couvre les six filtres, la remise à zéro, les attributs ARIA et les quatre combinaisons de clé et de doublon. La déclaration générée et le journal IA restent sans nom personnel. Le rendu visuel dans un navigateur reste à examiner. Quarto signale encore un refus d’accès au nettoyage temporaire après génération.
+
+## 26 novembre 2026 — Actualisation du portfolio et du projet
+
+- **Outil** — Codex, avec deux agents Sources et un agent Quarto.
+- **Demande** — actualiser le site à partir des évolutions des deux dépôts sources.
+- **Contributions retenues** — cartes des semaines 11 et 12, filtre Performance, accueil et parcours actualisés, projet et réalisation étendus à l’actualisation Shiny, schéma corrigé, README et suivi.
+- **Vérifications** — lecture des bilans, des scripts, des mesures enregistrées, de la fiche de validation et des contributions. Un comptage en lecture seule du CSV a confirmé 800 lignes, 50 dates, 16 régions par date et l’absence de doublons.
+- **Limites** — les exécutions R et les essais Shiny décrits dans les pages sont rapportés d’après les traces. La collecte et les scripts R n’ont pas été relancés. L’outil web n’a pas permis de confirmer l’ouverture du lien de l’application.
+- **Adaptation significative** — la règle de conservation quotidienne est corrigée dans les textes et le visuel. Depuis le 15 novembre, le dernier passage accepté remplace le précédent.
+
+
+Vérifications de cette actualisation terminées. Huit pages générées, douze cartes et sept filtres. Les tests JavaScript couvrent les filtres, leur remise à zéro et les quatre combinaisons de la démonstration de jointure. Les liens, les ancres et les ressources générées ont été contrôlés. La déclaration rendue et le journal IA restent sans nom personnel. Quarto signale encore un refus d’accès lors du nettoyage temporaire après génération. L’ouverture distante de l’application Shiny et l’affichage visuel des pages restent à vérifier.

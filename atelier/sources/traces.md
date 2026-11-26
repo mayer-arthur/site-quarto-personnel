@@ -35,3 +35,24 @@ Les extraits des semaines 2, 3, 4, 6, 9 et 10 proviennent des scripts R sous leu
 La page projet reprend docs/proposition.md, docs/GitAction/R/collecte_indexsante.R, .github/workflows/collecte-urgences.yml et app/app.R du projet. Les fichiers ont été inspectés en lecture seule. L’extrait distinct est tiré du script GitAction. L’état décrit de l’application correspond aux fichiers locaux.
 
 La démonstration de jointure est un exemple pédagogique original à trois lots. Elle ne reprend aucune donnée ni aucun résultat numérique du rapport d’évaluation.
+
+
+## Actualisation du 26 novembre 2026
+
+L’agent Sources a examiné séparément le portfolio et le projet en lecture seule. L’agent Quarto a actualisé l’accueil, les cartes et le parcours. Les identifiants ci-dessous désignent les commits des dépôts sources.
+
+| Élément | Source précise | Fait établi et portée |
+|---|---|---|
+| Semaine 11 | Portfolio `semaines/semaine-11/README.md`, `R/Exercices semaine 11.R`, commits `f72afce` et `97e14f7` du 18 novembre | Exercices 9 à 14, versions de coef_asym, retrait des NA avant calcul de n, erreurs et avertissements. Exécution et contrôles locaux rapportés dans le bilan, test historique avec condition de longueur supérieure à un expliqué. Aucune réexécution pendant cette mise à jour. |
+| Semaine 12 | Portfolio `semaines/semaine-12/README.md`, `R/Exercices semaine 12.R`, `resultats/`, commit `b62f189` du 25 novembre | Tests, quinze méthodes chronométrées sur trois séries, mémoire, simulations, parallèle et métaprogrammation. Résultats enregistrés avec R 4.3.1 sous Windows 11. Temps dépendants de la machine, démarrage et export exclus des mesures parallèles. |
+| Jalon 3 | Portfolio `docs/preparation-jalon-3.md` et `docs/progression.md` | Bilan final en préparation. Semaines 13 et 14 absentes des productions examinées, approfondissement STT-6230 encore à sélectionner. |
+| Défi 2 | Portfolio `semaines/semaine-08/`, comparaison Git depuis `71e1bf8` | Aucun changement. Rapport consultable, sources et données toujours à réunir pour relancer l’analyse. |
+| Conservation du dernier passage | Projet `docs/GitAction/R/collecte_indexsante.R`, commit `9e0cd4b` du 15 novembre | Nouvelles données placées avant l’historique, puis distinct date–région. Rejet d’un passage entièrement dépourvu d’indicateurs numériques. Cette entrée remplace la description antérieure de la première observation conservée. |
+| Workflow principal | Projet `.github/workflows/collecte-urgences.yml` | Horaires inchangés, 03 h 55, 11 h 55 et 20 h 55 Toronto, lancement manuel, seul le CSV est ajouté au commit. |
+| Actualisation Shiny | Projet `app/R/donnees_urgences.R`, `app/app.R`, `app/tests/verifier_actualisation.R`, commit `86af8c5` du 23 novembre | Validation de schéma, dates, régions, clé et mesures. Lecture GitHub toutes les 900 secondes, cache en cas d’erreur, rejet d’un historique plus ancien ou tronqué. |
+| Contributions et guide | Projet `docs/contributions.md`, `docs/Application/explication_automatisation.qmd`, commit `ca86eb2` du 26 novembre | Contribution à la collecte principale, au prototype app-test, à l’actualisation, à la documentation et au style de l’application. |
+| Essais Shiny | Projet `docs/validation.md`, commit `89dad1a` du 25 novembre | Essais locaux rapportés sous macOS 15.6.1 et R 4.3.2. Dates, graphiques, tableaux, actualisation, panne et filtre régional contrôlés selon la fiche. |
+| Instantané CSV | Projet `docs/GitAction/DATA/urgences_historique.csv` | Comptage local refait en lecture seule, 800 lignes, 50 dates du 8 octobre au 26 novembre, 16 régions par date, zéro doublon. Les 50 lignes de Mauricie et Centre-du-Québec ont leurs trois indicateurs manquants. |
+| Lien d’application | Projet `app/README.md` | Adresse https://ninivecv.shinyapps.io/appShiny/ documentée. L’outil web n’a pas pu l’ouvrir le 26 novembre. Disponibilité distante non confirmée pendant cette séance. |
+
+Les extraits des cartes 11 et 12 viennent des scripts de leurs semaines. Les données du projet et les fichiers de configuration privés ne sont pas recopiés dans le site.

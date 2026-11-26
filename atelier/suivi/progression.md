@@ -6,10 +6,10 @@
 - [x] Rédiger les deux études de cas à partir des traces retenues.
 - [x] Installer dans le dépôt les consignes des agents, leurs skills et les prompts de reprise.
 - [x] Rendre les sept pages avec Quarto 1.5.57 et vérifier 158 liens et ressources HTML, les liens Markdown et les métadonnées des deux skills.
-- [ ] Compléter la chronologie pour les semaines 11 à 14 et des prochains livrables du projet.
+- [ ] Compléter la chronologie pour les semaines 13 et 14 et documenter les prochains livrables du projet.
 - [ ] Ajouter les détails de présentation qu’Arthur veut rendre publics et relire les études de cas dans sa voix.
 - [ ] Vérifier les consignes officielles et les liens que le site pourra rendre publics.
-- [ ] Préparer la remise quand le site sera prêt. Renseigner URL, dépôt source, commit évalué et emplacement des réalisations dans le README. L’ajout du lien au portfolio reste à faire par Arthur ou sur instruction distincte.
+- [ ] Préparer la remise quand le site sera prêt. Le README contient l’URL, le dépôt source et les pages des réalisations. Le commit à évaluer reste à renseigner. Le README du portfolio contient maintenant le lien du site et la trace du Défi 2.
 
 ## Organisation des fichiers
 
@@ -45,3 +45,12 @@ Les dix semaines sont présentées dans des cartes filtrables. Les semaines 1 et
 
 
 Contrôles terminés. Les huit pages sont générées. Les dix cartes, les cinq étapes du projet et 323 liens, ancres et ressources ont été vérifiés. Un test JavaScript sous Node avec un DOM simulé couvre les six filtres, la remise à zéro, les attributs ARIA et les quatre combinaisons de clé et de doublon. La déclaration générée et le journal IA restent sans nom personnel. Le rendu visuel dans un navigateur reste à examiner. Quarto signale encore un refus d’accès au nettoyage temporaire après génération.
+
+## 26 novembre 2026 — Mise à jour des sources
+
+Les agents Sources ont examiné le portfolio et le projet en lecture seule. Les semaines 11 et 12 sont intégrées aux cartes avec un filtre Performance. L’accueil, le parcours, la page projet, la réalisation GitHub Actions et le schéma décrivent désormais les changements du 15 au 26 novembre.
+
+Le comptage local de l’historique confirme 800 lignes, 50 dates et aucun doublon. Les essais Shiny sont documentés au 25 novembre. Les semaines 13 et 14, le bilan personnel et la sélection définitive de l’approfondissement restent à préparer. La disponibilité distante de l’application reste à vérifier.
+
+
+Vérifications de cette actualisation terminées. Huit pages générées, douze cartes et sept filtres. Les tests JavaScript couvrent les filtres, leur remise à zéro et les quatre combinaisons de la démonstration de jointure. Les liens, les ancres et les ressources générées ont été contrôlés. La déclaration rendue et le journal IA restent sans nom personnel. Quarto signale encore un refus d’accès lors du nettoyage temporaire après génération. L’ouverture distante de l’application Shiny et l’affichage visuel des pages restent à vérifier.

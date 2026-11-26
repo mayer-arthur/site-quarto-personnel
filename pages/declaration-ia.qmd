@@ -35,3 +35,10 @@ Codex a rédigé une courte présentation à partir des informations du parcours
 Codex a sélectionné de courts extraits dans les scripts du portfolio et ajouté des cartes filtrables pour les dix semaines documentées. Les semaines principalement documentaires conservent une trace explicative. L’extrait de semaine 8 est identifié comme une proposition incorrecte analysée dans le rapport.
 
 La démonstration de jointure utilise trois lots et des tarifs fictifs créés pour expliquer les correspondances et l’effet d’un doublon. Ses effectifs sont distincts de ceux du rapport du Défi 2. Codex a produit le JavaScript, la présentation et la page projet à partir des sources inspectées.
+
+
+## Actualisation du site — 26 novembre 2026
+
+Codex, deux agents Sources et un agent Quarto ont examiné les nouvelles traces du portfolio et du projet. Les apports retenus sont les cartes des semaines 11 et 12, le filtre Performance, la synthèse du parcours et la présentation de l’actualisation Shiny.
+
+Les extraits de code ont été rapprochés des scripts. Le comptage de l’instantané CSV a été refait localement en lecture seule. Les exécutions R et les essais de l’application restent des vérifications rapportées dans les dépôts sources. La description de l’historique a été corrigée pour présenter le dernier passage accepté de la journée.

@@ -17,6 +17,7 @@ Choisis un thème pour retrouver les travaux associés, puis ouvre une carte pou
 <button type="button" data-filtre="quarto" aria-pressed="false" aria-controls="grille-semaines">Quarto</button>
 <button type="button" data-filtre="tests" aria-pressed="false" aria-controls="grille-semaines">Tests</button>
 <button type="button" data-filtre="github" aria-pressed="false" aria-controls="grille-semaines">GitHub</button>
+<button type="button" data-filtre="performance" aria-pressed="false" aria-controls="grille-semaines">Performance</button>
 </div>
 <p class="filtre-compteur" data-compteur-semaines role="status" aria-live="polite"></p>
 </div>
@@ -291,6 +292,67 @@ Les tests testthat du laboratoire révèlent des défauts de la fonction de dép
 
 :::
 
+::: {.semaine-carte data-themes="r tests"}
+### Semaine 11 · Déboguer et gérer les exceptions {.unlisted}
+
+::: {.semaine-themes}
+R · Tests
+:::
+
+Corriger le coefficient d’asymétrie après retrait des valeurs manquantes, puis examiner les erreurs et avertissements.
+
+<details>
+<summary>Voir le code</summary>
+
+```r
+coef_asym_v2 <- function(x, na.rm = FALSE) {
+  # Retirer les NA une seule fois, avant tous les calculs.
+  if (na.rm) x <- x[!is.na(x)]
+  m3 <- mean((x - mean(x))^3)
+  s3 <- sd(x)^3
+  n <- length(x)
+  n^2 * m3 / ((n - 1) * (n - 2) * s3)
+}
+```
+
+Le bilan rapporte une exécution complète le 18 novembre avec R 4.3.1. Les contrôles locaux passent. Un test historique conserve une erreur expliquée par le traitement d’une condition de longueur supérieure à un dans cette version de R. Les essais interactifs du débogueur restent à poursuivre personnellement.
+
+*Script de la semaine 11, exercices 9 à 14, extrait de la version corrigée à l’exercice 10. Les versions suivantes ajoutent la gestion des arguments.*
+
+</details>
+
+:::
+
+::: {.semaine-carte data-themes="r tests performance"}
+### Semaine 12 · Comparer les performances {.unlisted}
+
+::: {.semaine-themes}
+R · Tests · Performance
+:::
+
+Vérifier l’équivalence des résultats avant de comparer vectorisation, boucles et calcul parallèle. Explorer aussi la mémoire et la métaprogrammation.
+
+<details>
+<summary>Voir le code</summary>
+
+```r
+  set.seed(1205)
+  proportion_unique <- proportion_dans_cercle()
+  set.seed(1206)
+  proportions_boucle <- simulation_boucle(B)
+  set.seed(1206)
+  proportions_replicate <- replicate(B, proportion_dans_cercle())
+  stopifnot(identical(proportions_boucle, proportions_replicate))
+```
+
+La même graine permet de comparer la boucle et `replicate()`. Le calcul parallèle emploie des flux aléatoires distincts. Les résultats enregistrés le 25 novembre couvrent 500 réplications et plusieurs comparaisons de temps. Les chronométrages décrivent la machine et les conditions de cet essai.
+
+*Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux passent selon le bilan, mais la relecture personnelle reste à faire.*
+
+</details>
+
+:::
+
 ::::
 
 <noscript>Toutes les semaines sont affichées. Les filtres nécessitent JavaScript.</noscript>
@@ -306,11 +368,13 @@ Les tests testthat du laboratoire révèlent des défauts de la fonction de dép
 
 - **Semaine 3 — démarrage.** Mettre en place le portfolio et constituer les premières traces.
 - **Semaine 9 — progression.** Revenir sur les difficultés rencontrées et relier les améliorations à des preuves, comme la comparaison de mises en forme et le rendu du rapport de la semaine 7.
-- **Semaine 14 — bilan final à venir.** Relire l’ensemble du parcours, choisir les preuves les plus parlantes et vérifier la cohérence des liens et de la documentation.
+- **Semaine 14 — bilan final en préparation.** Le plan du jalon 3 a été préparé le 25 novembre. Il relie les critères aux preuves disponibles, dont les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel, la sélection de l’approfondissement et les activités des semaines 13 et 14 restent à documenter.
 
 ## Le projet d’équipe
 
-Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre pose la question et répartit les responsabilités. Une première version de l’application Shiny a été ajoutée le 30 octobre. Le 1er novembre, le script de collecte et son guide ont été révisés.
+Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre et la première version Shiny du 30 octobre ont été suivies d’améliorations de la collecte et de son intégration à l’application.
+
+Depuis la correction du 15 novembre, l’historique conserve le dernier passage accepté par date et par région. La contribution du 23 novembre ajoute le chargement GitHub et la conservation du dernier historique valide dans Shiny. Le guide de l’automatisation et les traces de contribution ont été actualisés le 26 novembre.
 
 [Explorer le parcours visuel du projet](projet.qmd).
 

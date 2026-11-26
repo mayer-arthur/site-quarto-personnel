@@ -19,11 +19,11 @@ Une analyse en R où le choix d’une clé de jointure change le nombre de ligne
 ::: {.realisation-apercu}
 ## [Projet — GitHub Actions](github-actions.qmd)
 
-![Trois étapes de la collecte, du déclenchement du workflow à la conservation du CSV.](../../assets/visuels/github-actions.svg)
+![La collecte actualise le CSV GitHub, puis Shiny vérifie les mises à jour en conservant un cache valide.](../../assets/visuels/github-actions.svg)
 
-Une contribution au projet d’équipe centrée sur la collecte automatisée et la construction d’un historique.
+Une contribution au projet d’équipe qui relie la collecte automatisée, l’historique quotidien et l’actualisation des graphiques et tableaux de Shiny.
 
-[Découvrir la collecte](github-actions.qmd)
+[Découvrir l’automatisation](github-actions.qmd)
 :::
 
 ::::

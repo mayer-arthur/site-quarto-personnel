@@ -231,6 +231,9 @@ Tests
 <button type="button" data-filtre="github" aria-pressed="false" aria-controls="grille-semaines">
 GitHub
 </button>
+<button type="button" data-filtre="performance" aria-pressed="false" aria-controls="grille-semaines">
+Performance
+</button>
 </div>
 <p class="filtre-compteur" data-compteur-semaines="" role="status" aria-live="polite">
 </p>
@@ -412,6 +415,49 @@ Voir le code
 <p><em>Script de la semaine 10, méthode S3. La classe est définie dans les exercices précédents.</em></p>
 </details>
 </section>
+<section id="semaine-11-déboguer-et-gérer-les-exceptions" class="level3 unlisted semaine-carte" data-themes="r tests">
+<h3 class="unlisted anchored" data-anchor-id="semaine-11-déboguer-et-gérer-les-exceptions">Semaine 11 · Déboguer et gérer les exceptions</h3>
+<div class="semaine-themes">
+<p>R · Tests</p>
+</div>
+<p>Corriger le coefficient d’asymétrie après retrait des valeurs manquantes, puis examiner les erreurs et avertissements.</p>
+<details>
+<summary>
+Voir le code
+</summary>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>coef_asym_v2 <span class="ot">&lt;-</span> <span class="cf">function</span>(x, <span class="at">na.rm =</span> <span class="cn">FALSE</span>) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Retirer les NA une seule fois, avant tous les calculs.</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (na.rm) x <span class="ot">&lt;-</span> x[<span class="sc">!</span><span class="fu">is.na</span>(x)]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  m3 <span class="ot">&lt;-</span> <span class="fu">mean</span>((x <span class="sc">-</span> <span class="fu">mean</span>(x))<span class="sc">^</span><span class="dv">3</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  s3 <span class="ot">&lt;-</span> <span class="fu">sd</span>(x)<span class="sc">^</span><span class="dv">3</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  n <span class="ot">&lt;-</span> <span class="fu">length</span>(x)</span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  n<span class="sc">^</span><span class="dv">2</span> <span class="sc">*</span> m3 <span class="sc">/</span> ((n <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> (n <span class="sc">-</span> <span class="dv">2</span>) <span class="sc">*</span> s3)</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Le bilan rapporte une exécution complète le 18 novembre avec R 4.3.1. Les contrôles locaux passent. Un test historique conserve une erreur expliquée par le traitement d’une condition de longueur supérieure à un dans cette version de R. Les essais interactifs du débogueur restent à poursuivre personnellement.</p>
+<p><em>Script de la semaine 11, exercices 9 à 14, extrait de la version corrigée à l’exercice 10. Les versions suivantes ajoutent la gestion des arguments.</em></p>
+</details>
+</section>
+<section id="semaine-12-comparer-les-performances" class="level3 unlisted semaine-carte" data-themes="r tests performance">
+<h3 class="unlisted anchored" data-anchor-id="semaine-12-comparer-les-performances">Semaine 12 · Comparer les performances</h3>
+<div class="semaine-themes">
+<p>R · Tests · Performance</p>
+</div>
+<p>Vérifier l’équivalence des résultats avant de comparer vectorisation, boucles et calcul parallèle. Explorer aussi la mémoire et la métaprogrammation.</p>
+<details>
+<summary>
+Voir le code
+</summary>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">1205</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  proportion_unique <span class="ot">&lt;-</span> <span class="fu">proportion_dans_cercle</span>()</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">1206</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  proportions_boucle <span class="ot">&lt;-</span> <span class="fu">simulation_boucle</span>(B)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">set.seed</span>(<span class="dv">1206</span>)</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  proportions_replicate <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, <span class="fu">proportion_dans_cercle</span>())</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">identical</span>(proportions_boucle, proportions_replicate))</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>La même graine permet de comparer la boucle et <code>replicate()</code>. Le calcul parallèle emploie des flux aléatoires distincts. Les résultats enregistrés le 25 novembre couvrent 500 réplications et plusieurs comparaisons de temps. Les chronométrages décrivent la machine et les conditions de cet essai.</p>
+<p><em>Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux passent selon le bilan, mais la relecture personnelle reste à faire.</em></p>
+</details>
+</section>
 </div>
 <noscript>
 Toutes les semaines sont affichées. Les filtres nécessitent JavaScript.
@@ -427,12 +473,13 @@ Toutes les semaines sont affichées. Les filtres nécessitent JavaScript.
 <ul>
 <li><strong>Semaine 3 — démarrage.</strong> Mettre en place le portfolio et constituer les premières traces.</li>
 <li><strong>Semaine 9 — progression.</strong> Revenir sur les difficultés rencontrées et relier les améliorations à des preuves, comme la comparaison de mises en forme et le rendu du rapport de la semaine 7.</li>
-<li><strong>Semaine 14 — bilan final à venir.</strong> Relire l’ensemble du parcours, choisir les preuves les plus parlantes et vérifier la cohérence des liens et de la documentation.</li>
+<li><strong>Semaine 14 — bilan final en préparation.</strong> Le plan du jalon 3 a été préparé le 25 novembre. Il relie les critères aux preuves disponibles, dont les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel, la sélection de l’approfondissement et les activités des semaines 13 et 14 restent à documenter.</li>
 </ul>
 </section>
 <section id="le-projet-déquipe" class="level2">
 <h2 class="anchored" data-anchor-id="le-projet-déquipe">Le projet d’équipe</h2>
-<p>Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre pose la question et répartit les responsabilités. Une première version de l’application Shiny a été ajoutée le 30 octobre. Le 1er novembre, le script de collecte et son guide ont été révisés.</p>
+<p>Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre et la première version Shiny du 30 octobre ont été suivies d’améliorations de la collecte et de son intégration à l’application.</p>
+<p>Depuis la correction du 15 novembre, l’historique conserve le dernier passage accepté par date et par région. La contribution du 23 novembre ajoute le chargement GitHub et la conservation du dernier historique valide dans Shiny. Le guide de l’automatisation et les traces de contribution ont été actualisés le 26 novembre.</p>
 <p><a href="../pages/projet.html">Explorer le parcours visuel du projet</a>.</p>
 <p>L’application relève du travail collectif. Ma contribution présentée ici porte sur la <a href="../pages/realisations/github-actions.html">collecte automatisée des indicateurs d’urgence avec GitHub Actions</a>.</p>
 <p><a href="https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/">Consulter le site du cours</a>.</p>
