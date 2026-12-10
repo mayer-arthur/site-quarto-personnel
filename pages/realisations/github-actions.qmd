@@ -1,66 +1,81 @@
 ---
 title: "GitHub Actions et actualisation Shiny"
-subtitle: "Collecter, valider et transmettre les données à l’application"
+subtitle: "Collecter, compléter et valider un historique quotidien"
 aliases:
   - /github-actions.html
 ---
 
 ## Contexte et contribution
 
-Pour le projet d’équipe, j’ai construit la collecte automatisée d’indicateurs d’urgence à partir d’Index Santé. Le script R recueille la durée en salle d’attente, la durée sur civière et le taux d’occupation pour 16 régions.
+Pour le projet d’équipe, j’ai construit la collecte automatisée d’indicateurs d’urgence d’Index Santé pour 16 régions. Elle recueille la durée en salle d’attente, la durée de séjour sur civière et le taux d’occupation des civières.
 
-Ma contribution comprend maintenant le workflow principal GitHub Actions, le script de collecte, un prototype d’actualisation, son intégration dans Shiny et deux notes Quarto qui expliquent cette chaîne.
+Ma contribution comprend le workflow principal GitHub Actions, le script et ses tests, un prototype d’actualisation, son intégration à Shiny, la feuille de style de l’application et deux notes Quarto qui expliquent la chaîne.
 
-![GitHub Actions déclenche la collecte. Le dernier relevé accepté alimente l’historique versionné, que Shiny vérifie régulièrement en conservant un cache valide.](../../assets/visuels/github-actions.svg){.realisation-visuel}
+![GitHub Actions collecte des mesures datées. L’historique conserve la première valeur valide de chaque indicateur, puis Shiny vérifie les mises à jour en gardant un cache valide.](../../assets/visuels/github-actions.svg){.realisation-visuel}
 
-## De la collecte à l’application
+## De la source à l’application
 
-1. Le workflow peut être lancé manuellement et prévoit trois passages quotidiens, à **3 h 55, 11 h 55 et 20 h 55**, heure de Toronto.
-2. Le script rejette une collecte entièrement vide, puis place les nouvelles données avant l’historique. Après dédoublonnage, **le dernier passage accepté de la journée est conservé pour chaque région**.
-3. Le workflow ajoute uniquement le CSV historique à l’index Git et crée un commit si son contenu a changé.
-4. Shiny consulte le CSV GitHub à l’ouverture et toutes les **15 minutes** pendant l’utilisation. Une copie locale initialise les données et le dernier historique valide est conservé si une actualisation échoue.
+1. Le workflow est déclenché manuellement ou à **3 h 55, 11 h 55 et 20 h 55**, heure de Toronto. Une règle de concurrence évite les écritures simultanées et le test de collecte passe avant la collecte réelle.
+2. Le script vérifie la date de publication des pages et extrait les indicateurs dans les cartes principales. Une région inaccessible ou sans mesure du jour conserve des valeurs manquantes.
+3. La fusion conserve la **première valeur valide de chaque indicateur par date et région**. Les passages suivants complètent les mesures absentes. Le CSV est enregistré dans Git uniquement s’il change.
+4. Shiny consulte l’historique GitHub à l’ouverture et toutes les **15 minutes** pendant l’utilisation. La copie locale initialise le cache et le dernier historique valide reste utilisable si une actualisation échoue.
 
-## Justification technique
+## Justification technique STT-6230
 
-### Choisir une observation quotidienne
+### Une fusion par indicateur
 
-La clé **date–région** maintient une unité simple pour l’analyse quotidienne. La correction du 15 novembre a changé l’ordre de fusion des tables pour privilégier le relevé le plus récent accepté.
+La règle actuelle complète progressivement une observation quotidienne. Conserver une ligne entière dès le premier passage figerait ses trous. La remplacer entièrement à chaque passage pourrait perdre une mesure déjà disponible.
+
+Dans chaque groupe d’indicateurs, la fonction conserve les valeurs antérieures finies et utilise les nouvelles pour les autres cas.
 
 ```r
-historique <- dplyr::bind_rows(
-  nouvelles_donnees,
-  historique_ancien
-)
+for (colonnes in groupes_indicateurs) {
+  # Le prochain passage complète les trous, avec le texte correspondant aux durées.
+  a_conserver <- is.finite(observations_du_jour[[colonnes[1L]]])
+  nouvelles_donnees[a_conserver, colonnes] <- observations_du_jour[a_conserver, colonnes]
+}
 ```
 
-Le retrait des doublons conserve ensuite la première occurrence de chaque clé dans cette table fusionnée. L’ordre de fusion détermine donc le relevé retenu. Un historique horodaté de tous les passages permettrait d’examiner les variations intrajournalières, avec une règle supplémentaire pour les agréger.
+*Extrait de fusionner_collecte. Les observations existantes du jour ont été alignées sur les régions du nouveau passage avant cette boucle.*
 
-### Valider avant de remplacer
+La version du 15 novembre privilégiait le dernier relevé accepté. Depuis le 29 novembre, la fusion conserve la première valeur valide de chaque indicateur. Le contrôle de date ajouté le 7 décembre permet aussi d’accepter des valeurs identiques sur deux journées dont les pages sont à jour. Un historique de tous les passages horodatés offrirait une autre analyse, avec davantage de lignes et un choix d’agrégation quotidienne à définir.
 
-Le module Shiny valide le schéma du CSV, les dates, les régions attendues et l’unicité de la clé. Il rejette les mesures négatives ou non finies hors valeurs manquantes, et demande 16 régions pour la dernière journée avec au moins un indicateur numérique renseigné dans cette journée.
+### Vérifier la fraîcheur de la source
 
-Avant de remplacer les données affichées, il vérifie aussi que l’historique reçu ne recule pas dans le temps et ne perd aucune clé existante. En cas d’erreur, le cache reste utilisable. Le bouton manuel et les consultations automatiques partagent également une limitation des requêtes dans un même processus Shiny.
+La date de mise à jour publiée doit correspondre au jour du passage. Cette vérification permet d’accepter des valeurs identiques sur deux journées lorsque la source est effectivement à jour. L’extraction cible les cartes principales pour éviter les séries historiques présentes ailleurs dans la page.
 
-## Contrôles de l’instantané du 26 novembre
+### Valider le transfert et préserver le cache
+
+Le module Shiny valide les colonnes, les dates, les régions, la clé date–région et les mesures numériques. La dernière journée doit compter 16 régions. Elle peut être sans mesure lorsque l’historique contient des valeurs finies sur d’autres journées.
+
+Avant de remplacer le cache, l’application rejette aussi un fichier plus ancien ou privé d’une clé déjà connue. Elle distingue la dernière collecte, la dernière mesure disponible et les périodes représentées pour chaque indicateur.
+
+## Contrôles de l’instantané du 10 décembre
 
 | Contrôle local | Constat |
 |---|---|
-| Nombre de lignes | 800 |
-| Période de collecte | Du 8 octobre au 26 novembre 2026, soit 50 dates |
+| Nombre de lignes | 1 472 |
+| Dates enregistrées | 92, du 10 septembre au 10 décembre 2026 |
 | Couverture des lignes | 16 régions par date |
-| Unicité de la clé date–région | Aucun doublon |
-| Complétude des mesures | Les trois indicateurs sont manquants pour les 50 lignes de Mauricie et Centre-du-Québec |
+| Unicité date–région | Aucun doublon |
+| Journées entièrement sans mesure | 29 et 30 novembre, 1er, 5 et 6 décembre |
+| Mauricie et Centre-du-Québec | Trois indicateurs absents sur les 92 dates |
 
-Le rejet des collectes entièrement vides protège l’historique contre un échec global d’extraction. La couverture des lignes et la complétude des indicateurs demandent des contrôles distincts, car un relevé partiellement renseigné peut être accepté.
+Le CSV a été élargi le 8 décembre avec 448 lignes correspondant à 28 journées antérieures au 8 octobre. Sa période complète décrit donc un historique intégré. La provenance détaillée de cette extension reste à documenter dans le projet.
 
-## Validation de l’actualisation
+Les mesures de salle d’attente sont renseignées dès septembre dans cet instantané. Le séjour sur civière et l’occupation commencent en octobre. Les comparaisons doivent utiliser les périodes où les indicateurs sont effectivement disponibles.
 
-La fiche de validation du projet rapporte des essais locaux le **25 novembre**, dont l’actualisation des graphiques et tableaux, une panne simulée et le filtre régional. Le script de test est conservé avec l’application. Pendant cette mise à jour du site, le contrôle porte sur les fichiers et l’instantané CSV local.
+## Tests et portée de la validation
 
-## Traces de cette contribution
+Le test de collecte vérifie des pages simulées, leur date, les pannes régionales, les journées fraîches aux valeurs identiques, la conservation des premières valeurs et le remplissage des trous. Sa réexécution isolée du **10 décembre**, sous R 4.3.1, se termine avec succès et préserve le CSV du projet.
 
-- Le guide du dossier GitAction explique le script et son workflow.
-- La note Quarto du dossier Application explique la lecture GitHub et l’actualisation de Shiny.
-- Les commits `9e0cd4b` du 15 novembre, `86af8c5` du 23 novembre et `ca86eb2` du 26 novembre retracent les évolutions de la collecte, de l’intégration et de la documentation.
+Les essais Shiny du **25 novembre** sont rapportés dans la fiche de validation. Les tests plus récents du dépôt couvrent notamment une nouvelle journée sans mesure, les périodes affichées, le cache et la panne. Ils ont été inspectés pendant cette mise à jour du site.
+
+## Traces et documentation
+
+- **Collecte principale** — script et tests dans les dossiers GitAction/R et GitAction/tests, avec le guide Quarto GitAction/explication_collecte.qmd.
+- **Actualisation** — module app/R/donnees_urgences.R et tests de l’application.
+- **Documentation** — note Application/explication_automatisation.qmd, fiche de validation et contributions de l’équipe.
+- **Évolutions récentes** — contrôle de date dans le commit `d44d243` du 7 décembre et intégration de l’historique dans `7bff0d2` du 8 décembre.
 
 [Explorer le projet d’équipe](../projet.qmd).

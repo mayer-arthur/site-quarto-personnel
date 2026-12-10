@@ -30,10 +30,10 @@ Deux réalisations mettent en lumière ma démarche et mes choix techniques, l�
 ### En ce moment
 
 ::: {.actualite-date}
-Mise à jour du 26 novembre 2026
+Mise à jour du 10 décembre 2026
 :::
 
-Les semaines 11 et 12 sont maintenant documentées, avec le débogage, les exceptions et les comparaisons de performance. La préparation du bilan final est en cours. Dans le projet, l’historique conserve le dernier passage accepté et l’application vérifie les mises à jour GitHub toutes les 15 minutes pendant son utilisation.
+Les quatorze semaines du portfolio sont documentées. Le Défi 3 complète les travaux sur les méthodes S3 et la vérification du code. Le bilan final retient la comparaison de méthodes de semaine 12 comme approfondissement STT-6230 et s’appuie sur trois reproductions ciblées consignées le 8 décembre. Dans le projet, les passages successifs complètent les mesures manquantes de la journée, puis Shiny vérifie les mises à jour GitHub toutes les 15 minutes pendant son utilisation.
 
 [Suivre ma progression dans le cours](pages/cours.qmd) · [Explorer le projet d’équipe](pages/projet.qmd)
 :::

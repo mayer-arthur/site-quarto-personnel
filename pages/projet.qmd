@@ -1,9 +1,9 @@
 ---
 title: "Le projet d’équipe"
-subtitle: "De la collecte automatisée à une application qui actualise ses données"
+subtitle: "De la collecte automatisée à l’exploration des données"
 ---
 
-Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Les dernières semaines ont relié la collecte GitHub Actions à l’actualisation des graphiques et tableaux dans Shiny.
+Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Il réunit la collecte GitHub Actions, un historique quotidien, des visualisations régionales et une application Shiny.
 
 [Accéder à l’application de l’équipe](https://ninivecv.shinyapps.io/appShiny/)
 
@@ -12,73 +12,82 @@ Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’u
 :::: {.projet-parcours role="list"}
 ::: {.projet-etape role="listitem"}
 
-### Les sources
+### Les sources et leurs dates
 
-Le volet chirurgie utilise un CSV de Données Québec sur les listes d’attente. Le volet urgences repose sur des relevés d’indicateurs d’Index Santé. L’application rapproche ces deux volets dans des onglets distincts.
+Le volet chirurgie utilise un CSV du MSSS publié sur Données Québec. Le volet urgences repose sur des indicateurs d’Index Santé.
 
-:::
-::: {.projet-etape role="listitem"}
-
-### La collecte des urgences
-
-Le workflow principal GitHub Actions lance le script R manuellement ou à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto.
-
-Depuis la révision du 15 novembre, un passage entièrement dépourvu d’indicateurs numériques est rejeté avant la modification de l’historique. Certaines mesures régionales peuvent toutefois rester manquantes.
-
-**Ma contribution** comprend le workflow principal, le script de collecte et sa documentation dans le dossier GitAction.
+Les dates ont un rôle précis. La date de collecte correspond au passage du script et les durées d’attente sont rattachées à la veille. La dernière collecte enregistrée, la dernière mesure disponible et la période représentée dans un graphique sont affichées séparément.
 
 :::
 ::: {.projet-etape role="listitem"}
 
-### L’historique quotidien
+### La collecte et ses contrôles
 
-Le script place les nouvelles données avant l’historique, puis conserve une ligne par date et région. **Le dernier passage accepté remplace ainsi le relevé précédent de la même journée.** Les journées antérieures sont conservées.
+Le workflow principal lance le script manuellement ou à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto. Il exécute d’abord les tests de collecte et évite les exécutions concurrentes.
+
+Pour chaque région, le script vérifie que la page a été mise à jour le jour du passage, puis extrait les mesures dans ses cartes principales. Une page inaccessible, périmée ou sans date produit un diagnostic et des valeurs manquantes. Un passage entièrement sans mesure disponible est rejeté avant l’écriture de l’historique.
+
+**Ma contribution** comprend le workflow principal, le script de collecte, ses tests et sa documentation dans le dossier GitAction.
+
+:::
+::: {.projet-etape role="listitem"}
+
+### Un historique complété au fil des passages
+
+La clé date–région conserve une ligne quotidienne par région. Pour chaque indicateur, la première valeur valide de la journée est conservée. Les passages suivants complètent les trous en préservant les valeurs déjà acquises.
 
 ```r
-historique <- dplyr::bind_rows(
-  nouvelles_donnees,
-  historique_ancien
-)
+historique <- fusionner_collecte(nouvelles_donnees, historique_ancien, date_du_passage)
 ```
 
-*Extrait du script de collecte, dans le cas où un historique existe déjà. Le retrait des doublons intervient ensuite sur la clé date–région.*
+*Appel de la fonction de fusion dans le script de collecte courant.*
 
-Le workflow enregistre le CSV sur GitHub lorsque son contenu change. [Voir les choix techniques et les contrôles](realisations/github-actions.qmd).
+L’instantané du 10 décembre compte **1 472 lignes sur 92 dates**, avec 16 régions par date. La période débute le 10 septembre grâce à un historique intégré au dépôt. Cette période inclut des journées antérieures au démarrage de la collecte automatisée.
+
+[Voir la règle de fusion, les tests et les limites](realisations/github-actions.qmd).
 
 :::
 ::: {.projet-etape role="listitem"}
 
 ### L’actualisation de Shiny
 
-L’application démarre avec une copie locale validée. Elle consulte ensuite le CSV sur GitHub à l’ouverture et toutes les 15 minutes pendant l’utilisation. Un bouton permet aussi de demander une actualisation.
+L’application démarre avec une copie locale validée. Elle consulte ensuite le CSV GitHub à l’ouverture et toutes les 15 minutes pendant l’utilisation. Un bouton permet aussi de demander une actualisation.
 
-Le module vérifie les colonnes, les dates, les régions, les doublons et les indicateurs. En cas de panne ou de fichier rejeté, les dernières données valides restent disponibles.
+Le module vérifie le schéma, les dates, les régions, l’unicité des clés et les mesures. Un historique ancien, tronqué ou invalide est rejeté et le cache précédent reste disponible. Les journées sans mesure peuvent rester présentes pour conserver les lacunes de la série.
 
-**Ma contribution** s’est étendue au prototype app-test, à l’intégration de cette actualisation, aux tests associés et à une deuxième note Quarto sur l’automatisation.
+**Ma contribution** s’est étendue au prototype app-test, à l’intégration de l’actualisation, aux tests associés et à une deuxième note Quarto sur cette chaîne.
 
 :::
 ::: {.projet-etape role="listitem"}
 
-### L’exploration des résultats
+### Les graphiques et les tableaux
 
-Les scripts de visualisation alimentent les graphiques et tableaux régionaux. L’onglet Chirurgies permet notamment de comparer deux régions. Pour les urgences, les mesures indisponibles sont signalées et les régions restent présentes dans les tableaux.
+Les onglets distinguent les chirurgies et les urgences. La comparaison de deux régions est disponible pour les chirurgies. Les graphiques d’urgence conservent les trous, présentent les périodes propres aux indicateurs et distinguent le nombre de jours enregistrés des journées avec mesure.
 
-Le développement de l’application et des visualisations relève du travail d’équipe. J’ai également créé la feuille de style de l’application principale, avec sa palette bleue et blanche et sa présentation adaptée aux écrans d’ordinateur et de téléphone.
+Les scripts de visualisation et l’application relèvent du travail collectif. J’ai aussi créé la feuille de style de l’application principale, avec sa palette bleue et blanche et une présentation adaptée aux différents écrans.
 
 :::
 ::::
 
-## Vérifications documentées
+## Vérifications et état de la version
 
-La fiche de validation du projet rapporte un essai local le **25 novembre 2026**, sous macOS 15.6.1 et R 4.3.2. Les deux onglets, la comparaison régionale, l’actualisation, la gestion d’une panne et le filtre régional ont été examinés. Le test d’actualisation rapporte la mise à jour des graphiques et des tableaux.
+La fiche du projet rapporte des essais locaux de l’application le **25 novembre**, sous macOS 15.6.1 et R 4.3.2. Les onglets, la comparaison régionale, l’actualisation, une panne et le filtre régional ont été examinés.
 
-Le lien de l’application figure dans la documentation de l’équipe. Sa disponibilité distante reste à vérifier depuis cette mise à jour du site.
+Le **10 décembre**, le test de collecte a été réexécuté sous R 4.3.1 sur une copie isolée, avec des pages simulées. Les contrôles d’extraction, de date source, de reprise et de remplissage des trous passent. La description des dernières évolutions Shiny repose sur les fichiers et tests inspectés dans le dépôt local.
 
-## Les dernières étapes du projet
+Le lien de l’application est celui indiqué par l’équipe. Le déploiement des évolutions de décembre reste à confirmer.
 
-- **15 novembre** — révision de la collecte pour conserver le dernier passage accepté et rejeter les relevés entièrement vides.
-- **23 novembre** — intégration de l’actualisation GitHub, du cache et des tests dans l’application principale.
-- **25 novembre** — consignation des essais de l’application et de son actualisation.
-- **26 novembre** — mise à jour des contributions et de la documentation de l’automatisation.
+## Des périodes et des mesures à distinguer
 
-La finalisation du projet se poursuit avec les prochains livrables et le bilan d’équipe. [Retrouver le projet dans le parcours du cours](cours.qmd#le-projet-déquipe).
+Le CSV comprend un historique antérieur ajouté le 8 décembre. Sa provenance détaillée reste à préciser dans le projet. Les mesures d’occupation et de séjour sur civière commencent plus tard que celles de salle d’attente dans l’instantané inspecté.
+
+Les jours entièrement vides et les mesures manquantes sont conservés comme tels. Pour comparer les régions ou les périodes, il faut tenir compte des jours réellement renseignés et de la nature de chaque indicateur. Les délais des urgences et les listes d’attente chirurgicale décrivent des phénomènes différents.
+
+## Les dernières étapes
+
+- **Fin novembre et début décembre** — renforcement de l’extraction, de la validation des pages et des tests de reprise.
+- **7 décembre** — contrôle de la date publiée par la source et distinction des journées avec ou sans mesure.
+- **8 décembre** — intégration de l’historique antérieur et amélioration des dates, des périodes et du nombre de jours affichés.
+- **10 décembre** — synchronisation du dépôt et contrôle de l’instantané utilisé pour cette présentation.
+
+[Retrouver les travaux de la session](cours.qmd).

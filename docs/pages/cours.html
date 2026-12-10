@@ -455,7 +455,37 @@ Voir le code
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  proportions_replicate <span class="ot">&lt;-</span> <span class="fu">replicate</span>(B, <span class="fu">proportion_dans_cercle</span>())</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stopifnot</span>(<span class="fu">identical</span>(proportions_boucle, proportions_replicate))</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <p>La même graine permet de comparer la boucle et <code>replicate()</code>. Le calcul parallèle emploie des flux aléatoires distincts. Les résultats enregistrés le 25 novembre couvrent 500 réplications et plusieurs comparaisons de temps. Les chronométrages décrivent la machine et les conditions de cet essai.</p>
-<p><em>Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux passent selon le bilan, mais la relecture personnelle reste à faire.</em></p>
+<p><em>Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux ont été relancés le 8 décembre dans une copie isolée, avec deux travailleurs. Cette comparaison est retenue dans le bilan final comme approfondissement STT-6230.</em></p>
+</details>
+</section>
+<section id="semaine-13-défi-3-et-méthodes-s3" class="level3 unlisted semaine-carte" data-themes="r tests quarto visualisations">
+<h3 class="unlisted anchored" data-anchor-id="semaine-13-défi-3-et-méthodes-s3">Semaine 13 · Défi 3 et méthodes S3</h3>
+<div class="semaine-themes">
+<p>R · Tests · Quarto · Visualisations</p>
+</div>
+<p>Comparer deux règles de classement et vérifier une proposition de code avec un contre-exemple. Le calcul des trois notes centrales retire une seule occurrence de chaque extrême.</p>
+<details>
+<summary>
+Voir le code
+</summary>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>  ajustee <span class="ot">&lt;-</span> <span class="fu">apply</span>(notes, <span class="dv">1</span>L, <span class="cf">function</span>(votes) <span class="fu">mean</span>(<span class="fu">sort</span>(votes)[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>]))</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Cette ligne entre dans la fonction <code>palmares_jury()</code>, qui construit un objet S3 avec les deux scores. Les méthodes <code>print()</code> et <code>plot()</code> présentent les résultats. Le 8 décembre, le script et le rapport Quarto ont été relancés dans une copie isolée. Les assertions passent et l’objet calculé est identique au témoin.</p>
+<p><em>Script du Défi 3, semaine 13, extrait du calcul des scores. La matrice notes est fournie à la fonction. La note du défi et le retour de correction restent inconnus.</em></p>
+</details>
+</section>
+<section id="semaine-14-bilan-final-et-reproduction" class="level3 unlisted semaine-carte" data-themes="r tests quarto github performance">
+<h3 class="unlisted anchored" data-anchor-id="semaine-14-bilan-final-et-reproduction">Semaine 14 · Bilan final et reproduction</h3>
+<div class="semaine-themes">
+<p>R · Tests · Quarto · GitHub · Performance</p>
+</div>
+<p>Relier le bilan final aux preuves de la session et vérifier les productions retenues dans des copies de travail isolées.</p>
+<details>
+<summary>
+Voir le code
+</summary>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>      <span class="fu">source</span>(<span class="st">"semaines/semaine-13/defi-3/defi-3.R"</span>, <span class="at">local =</span> env13, <span class="at">chdir =</span> <span class="cn">TRUE</span>, <span class="at">encoding =</span> <span class="st">"UTF-8"</span>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Le vérificateur prépare <code>env13</code> et une copie temporaire du portfolio avant cet appel. Le bilan du 8 décembre marque trois contrôles comme vérifiés, soit la semaine 12, le script du Défi 3 et le recalcul de son rapport Quarto. Les résultats historiques sont préservés.</p>
+<p><em>Script verifier-reproductions.R, semaine 14, extrait. Les contrôles ont été exécutés par Codex avec R 4.3.1. La relecture personnelle du bilan final et de l’approfondissement est confirmée dans le plan du jalon 3. Ces preuves ne constituent pas une réexécution de tout le portfolio ni une évaluation de l’enseignant.</em></p>
 </details>
 </section>
 </div>
@@ -467,19 +497,20 @@ Toutes les semaines sont affichées. Les filtres nécessitent JavaScript.
 <h2 class="anchored" data-anchor-id="les-défis">Les défis</h2>
 <p><strong>Défi 1.</strong> Le retour sur cette première évaluation fait ressortir trois points à travailler, soit la validation des résultats, la documentation des choix et la reproductibilité. L’entraînement de la semaine 7 a notamment servi à corriger l’appel à un script depuis Quarto.</p>
 <p><strong>Défi 2.</strong> Les contrôles portent sur l’unicité des clés, le nombre de lignes, les données manquantes et un calcul refait indépendamment. La <a href="../pages/realisations/defi-2.html">réalisation détaillée</a> explique comment ces contrôles ont orienté le choix de la jointure.</p>
+<p><strong>Défi 3.</strong> Le travail du 2 décembre construit un classement sous forme d’objet S3 et compare deux règles de calcul. Un contre-exemple montre pourquoi il faut retirer une seule occurrence de chaque note extrême. Le script et le rapport ont été recalculés le 8 décembre dans une copie isolée. La note et le retour de correction restent inconnus.</p>
 </section>
 <section id="les-jalons-du-portfolio" class="level2">
 <h2 class="anchored" data-anchor-id="les-jalons-du-portfolio">Les jalons du portfolio</h2>
 <ul>
 <li><strong>Semaine 3 — démarrage.</strong> Mettre en place le portfolio et constituer les premières traces.</li>
 <li><strong>Semaine 9 — progression.</strong> Revenir sur les difficultés rencontrées et relier les améliorations à des preuves, comme la comparaison de mises en forme et le rendu du rapport de la semaine 7.</li>
-<li><strong>Semaine 14 — bilan final en préparation.</strong> Le plan du jalon 3 a été préparé le 25 novembre. Il relie les critères aux preuves disponibles, dont les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel, la sélection de l’approfondissement et les activités des semaines 13 et 14 restent à documenter.</li>
+<li><strong>Semaine 14 — bilan final et vérifications.</strong> Le bilan préparé le 8 décembre reprend les apprentissages déclarés et retient la comparaison de méthodes de semaine 12 pour l’approfondissement STT-6230. La relecture personnelle du bilan et de cette trace est confirmée dans le plan du jalon. Trois reproductions ciblées sont consignées avec leurs commandes et leurs journaux. Cette préparation concerne le jalon 3 du 9 décembre et ne constitue pas une note d’évaluation.</li>
 </ul>
 </section>
 <section id="le-projet-déquipe" class="level2">
 <h2 class="anchored" data-anchor-id="le-projet-déquipe">Le projet d’équipe</h2>
 <p>Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre et la première version Shiny du 30 octobre ont été suivies d’améliorations de la collecte et de son intégration à l’application.</p>
-<p>Depuis la correction du 15 novembre, l’historique conserve le dernier passage accepté par date et par région. La contribution du 23 novembre ajoute le chargement GitHub et la conservation du dernier historique valide dans Shiny. Le guide de l’automatisation et les traces de contribution ont été actualisés le 26 novembre.</p>
+<p>La règle actuelle conserve la première valeur numérique finie de chaque indicateur pour chaque date et région. Les passages suivants peuvent combler les valeurs encore manquantes. L’application consulte le CSV GitHub toutes les 15 minutes pendant l’utilisation et conserve le dernier historique valide lorsqu’une actualisation échoue.</p>
 <p><a href="../pages/projet.html">Explorer le parcours visuel du projet</a>.</p>
 <p>L’application relève du travail collectif. Ma contribution présentée ici porte sur la <a href="../pages/realisations/github-actions.html">collecte automatisée des indicateurs d’urgence avec GitHub Actions</a>.</p>
 <p><a href="https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/">Consulter le site du cours</a>.</p>

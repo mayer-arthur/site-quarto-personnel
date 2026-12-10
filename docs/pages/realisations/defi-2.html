@@ -148,6 +148,11 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#le-choix-technique" id="toc-le-choix-technique" class="nav-link" data-scroll-target="#le-choix-technique">Le choix technique</a></li>
   <li><a href="#essayer-une-jointure" id="toc-essayer-une-jointure" class="nav-link" data-scroll-target="#essayer-une-jointure">Essayer une jointure</a></li>
   <li><a href="#ce-que-cette-réalisation-montre" id="toc-ce-que-cette-réalisation-montre" class="nav-link" data-scroll-target="#ce-que-cette-réalisation-montre">Ce que cette réalisation montre</a></li>
+  <li><a href="#justification-technique-approfondie" id="toc-justification-technique-approfondie" class="nav-link" data-scroll-target="#justification-technique-approfondie">Justification technique approfondie</a>
+  <ul class="collapse">
+  <li><a href="#contrôler-la-cardinalité-avant-lagrégation" id="toc-contrôler-la-cardinalité-avant-lagrégation" class="nav-link" data-scroll-target="#contrôler-la-cardinalité-avant-lagrégation">Contrôler la cardinalité avant l’agrégation</a></li>
+  <li><a href="#conserver-le-sens-des-valeurs-manquantes" id="toc-conserver-le-sens-des-valeurs-manquantes" class="nav-link" data-scroll-target="#conserver-le-sens-des-valeurs-manquantes">Conserver le sens des valeurs manquantes</a></li>
+  </ul></li>
   <li><a href="#trace-et-limite" id="toc-trace-et-limite" class="nav-link" data-scroll-target="#trace-et-limite">Trace et limite</a></li>
   </ul>
 </nav>
@@ -328,9 +333,21 @@ ul.task-list li input[type="checkbox"] {
 <h2 class="anchored" data-anchor-id="ce-que-cette-réalisation-montre">Ce que cette réalisation montre</h2>
 <p>Le contrôle d’effectif a permis de détecter que la jointure changeait l’unité d’analyse. Définir la clé avant de joindre et vérifier ensuite l’unicité des lots réduit le risque de compter plusieurs fois un même montant.</p>
 </section>
+<section id="justification-technique-approfondie" class="level2">
+<h2 class="anchored" data-anchor-id="justification-technique-approfondie">Justification technique approfondie</h2>
+<section id="contrôler-la-cardinalité-avant-lagrégation" class="level3">
+<h3 class="anchored" data-anchor-id="contrôler-la-cardinalité-avant-lagrégation">Contrôler la cardinalité avant l’agrégation</h3>
+<p>La table des lots fixe l’unité d’analyse. La jointure ajoute un tarif à chaque lot, avec une correspondance attendue sur la paire <code>source_table</code> et <code>code_tarifaire</code>. Deux contrôles se complètent, l’unicité de cette paire dans la référence avant la jointure et la conservation de l’effectif et des identifiants après la jointure.</p>
+<p>Une agrégation ultérieure par lot peut ramener une table erronée à dix lignes tout en additionnant plusieurs tarifs. Le nombre de lignes du tableau final ne suffit donc pas à valider le calcul. Examiner les correspondances avant l’agrégation permet de repérer leur multiplication, puis le calcul indépendant de L01 vérifie un montant précis.</p>
+</section>
+<section id="conserver-le-sens-des-valeurs-manquantes" class="level3">
+<h3 class="anchored" data-anchor-id="conserver-le-sens-des-valeurs-manquantes">Conserver le sens des valeurs manquantes</h3>
+<p>L10 reste inconnu. Une somme qui ignore les valeurs manquantes peut produire zéro lorsque toutes les contributions sont inconnues. Le sous-total est donc limité aux lots calculables et ne représente pas la valeur de toute la commande.</p>
+</section>
+</section>
 <section id="trace-et-limite" class="level2">
 <h2 class="anchored" data-anchor-id="trace-et-limite">Trace et limite</h2>
-<p>Le bilan de la semaine 8 et le rapport HTML du portfolio documentent la démarche. Les montants sont des résultats de simulation pour les lots calculables. Les sources et données du rapport ne sont pas réunies dans le portfolio pour relancer l’analyse.</p>
+<p>La trace provient de <code>semaines/semaine-08/README.md</code> et de <code>semaines/semaine-08/rapport-defi-2.html</code> dans le portfolio. Le rapport documente les contrôles d’unicité et d’effectif, le calcul indépendant et le traitement de L10. Les montants sont simulés et les sous-totaux portent sur les lots calculables. Le HTML constitue une preuve consultable. Ses sources et données ne sont pas réunies dans le portfolio pour reproduire l’analyse complète.</p>
 <p>La préparation et la réalisation du défi ont fait l’objet d’entrées distinctes dans le journal IA du portfolio. <a href="../../pages/declaration-ia.html">Voir la déclaration IA du site</a>.</p>
 <script src="../../assets/interactions.js" defer=""></script>
 

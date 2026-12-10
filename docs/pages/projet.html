@@ -179,8 +179,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#le-parcours-des-données" id="toc-le-parcours-des-données" class="nav-link active" data-scroll-target="#le-parcours-des-données">Le parcours des données</a></li>
-  <li><a href="#vérifications-documentées" id="toc-vérifications-documentées" class="nav-link" data-scroll-target="#vérifications-documentées">Vérifications documentées</a></li>
-  <li><a href="#les-dernières-étapes-du-projet" id="toc-les-dernières-étapes-du-projet" class="nav-link" data-scroll-target="#les-dernières-étapes-du-projet">Les dernières étapes du projet</a></li>
+  <li><a href="#vérifications-et-état-de-la-version" id="toc-vérifications-et-état-de-la-version" class="nav-link" data-scroll-target="#vérifications-et-état-de-la-version">Vérifications et état de la version</a></li>
+  <li><a href="#des-périodes-et-des-mesures-à-distinguer" id="toc-des-périodes-et-des-mesures-à-distinguer" class="nav-link" data-scroll-target="#des-périodes-et-des-mesures-à-distinguer">Des périodes et des mesures à distinguer</a></li>
+  <li><a href="#les-dernières-étapes" id="toc-les-dernières-étapes" class="nav-link" data-scroll-target="#les-dernières-étapes">Les dernières étapes</a></li>
   </ul>
 </nav>
     </div>
@@ -190,7 +191,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Le projet d’équipe</h1>
-<p class="subtitle lead">De la collecte automatisée à une application qui actualise ses données</p>
+<p class="subtitle lead">De la collecte automatisée à l’exploration des données</p>
 </div>
 
 
@@ -207,58 +208,63 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p>Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Les dernières semaines ont relié la collecte GitHub Actions à l’actualisation des graphiques et tableaux dans Shiny.</p>
+<p>Le projet rapproche les listes d’attente chirurgicale et les indicateurs d’urgence au Québec. Il réunit la collecte GitHub Actions, un historique quotidien, des visualisations régionales et une application Shiny.</p>
 <p><a href="https://ninivecv.shinyapps.io/appShiny/">Accéder à l’application de l’équipe</a></p>
 <section id="le-parcours-des-données" class="level2">
 <h2 class="anchored" data-anchor-id="le-parcours-des-données">Le parcours des données</h2>
 <div class="projet-parcours" role="list">
-<section id="les-sources" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="les-sources">Les sources</h3>
-<p>Le volet chirurgie utilise un CSV de Données Québec sur les listes d’attente. Le volet urgences repose sur des relevés d’indicateurs d’Index Santé. L’application rapproche ces deux volets dans des onglets distincts.</p>
+<section id="les-sources-et-leurs-dates" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="les-sources-et-leurs-dates">Les sources et leurs dates</h3>
+<p>Le volet chirurgie utilise un CSV du MSSS publié sur Données Québec. Le volet urgences repose sur des indicateurs d’Index Santé.</p>
+<p>Les dates ont un rôle précis. La date de collecte correspond au passage du script et les durées d’attente sont rattachées à la veille. La dernière collecte enregistrée, la dernière mesure disponible et la période représentée dans un graphique sont affichées séparément.</p>
 </section>
-<section id="la-collecte-des-urgences" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="la-collecte-des-urgences">La collecte des urgences</h3>
-<p>Le workflow principal GitHub Actions lance le script R manuellement ou à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto.</p>
-<p>Depuis la révision du 15 novembre, un passage entièrement dépourvu d’indicateurs numériques est rejeté avant la modification de l’historique. Certaines mesures régionales peuvent toutefois rester manquantes.</p>
-<p><strong>Ma contribution</strong> comprend le workflow principal, le script de collecte et sa documentation dans le dossier GitAction.</p>
+<section id="la-collecte-et-ses-contrôles" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="la-collecte-et-ses-contrôles">La collecte et ses contrôles</h3>
+<p>Le workflow principal lance le script manuellement ou à 3 h 55, 11 h 55 et 20 h 55, heure de Toronto. Il exécute d’abord les tests de collecte et évite les exécutions concurrentes.</p>
+<p>Pour chaque région, le script vérifie que la page a été mise à jour le jour du passage, puis extrait les mesures dans ses cartes principales. Une page inaccessible, périmée ou sans date produit un diagnostic et des valeurs manquantes. Un passage entièrement sans mesure disponible est rejeté avant l’écriture de l’historique.</p>
+<p><strong>Ma contribution</strong> comprend le workflow principal, le script de collecte, ses tests et sa documentation dans le dossier GitAction.</p>
 </section>
-<section id="lhistorique-quotidien" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="lhistorique-quotidien">L’historique quotidien</h3>
-<p>Le script place les nouvelles données avant l’historique, puis conserve une ligne par date et région. <strong>Le dernier passage accepté remplace ainsi le relevé précédent de la même journée.</strong> Les journées antérieures sont conservées.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  nouvelles_donnees,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  historique_ancien</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><em>Extrait du script de collecte, dans le cas où un historique existe déjà. Le retrait des doublons intervient ensuite sur la clé date–région.</em></p>
-<p>Le workflow enregistre le CSV sur GitHub lorsque son contenu change. <a href="../pages/realisations/github-actions.html">Voir les choix techniques et les contrôles</a>.</p>
+<section id="un-historique-complété-au-fil-des-passages" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="un-historique-complété-au-fil-des-passages">Un historique complété au fil des passages</h3>
+<p>La clé date–région conserve une ligne quotidienne par région. Pour chaque indicateur, la première valeur valide de la journée est conservée. Les passages suivants complètent les trous en préservant les valeurs déjà acquises.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> <span class="fu">fusionner_collecte</span>(nouvelles_donnees, historique_ancien, date_du_passage)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><em>Appel de la fonction de fusion dans le script de collecte courant.</em></p>
+<p>L’instantané du 10 décembre compte <strong>1 472 lignes sur 92 dates</strong>, avec 16 régions par date. La période débute le 10 septembre grâce à un historique intégré au dépôt. Cette période inclut des journées antérieures au démarrage de la collecte automatisée.</p>
+<p><a href="../pages/realisations/github-actions.html">Voir la règle de fusion, les tests et les limites</a>.</p>
 </section>
 <section id="lactualisation-de-shiny" class="level3 projet-etape" role="listitem">
 <h3 class="anchored" data-anchor-id="lactualisation-de-shiny">L’actualisation de Shiny</h3>
-<p>L’application démarre avec une copie locale validée. Elle consulte ensuite le CSV sur GitHub à l’ouverture et toutes les 15 minutes pendant l’utilisation. Un bouton permet aussi de demander une actualisation.</p>
-<p>Le module vérifie les colonnes, les dates, les régions, les doublons et les indicateurs. En cas de panne ou de fichier rejeté, les dernières données valides restent disponibles.</p>
-<p><strong>Ma contribution</strong> s’est étendue au prototype app-test, à l’intégration de cette actualisation, aux tests associés et à une deuxième note Quarto sur l’automatisation.</p>
+<p>L’application démarre avec une copie locale validée. Elle consulte ensuite le CSV GitHub à l’ouverture et toutes les 15 minutes pendant l’utilisation. Un bouton permet aussi de demander une actualisation.</p>
+<p>Le module vérifie le schéma, les dates, les régions, l’unicité des clés et les mesures. Un historique ancien, tronqué ou invalide est rejeté et le cache précédent reste disponible. Les journées sans mesure peuvent rester présentes pour conserver les lacunes de la série.</p>
+<p><strong>Ma contribution</strong> s’est étendue au prototype app-test, à l’intégration de l’actualisation, aux tests associés et à une deuxième note Quarto sur cette chaîne.</p>
 </section>
-<section id="lexploration-des-résultats" class="level3 projet-etape" role="listitem">
-<h3 class="anchored" data-anchor-id="lexploration-des-résultats">L’exploration des résultats</h3>
-<p>Les scripts de visualisation alimentent les graphiques et tableaux régionaux. L’onglet Chirurgies permet notamment de comparer deux régions. Pour les urgences, les mesures indisponibles sont signalées et les régions restent présentes dans les tableaux.</p>
-<p>Le développement de l’application et des visualisations relève du travail d’équipe. J’ai également créé la feuille de style de l’application principale, avec sa palette bleue et blanche et sa présentation adaptée aux écrans d’ordinateur et de téléphone.</p>
+<section id="les-graphiques-et-les-tableaux" class="level3 projet-etape" role="listitem">
+<h3 class="anchored" data-anchor-id="les-graphiques-et-les-tableaux">Les graphiques et les tableaux</h3>
+<p>Les onglets distinguent les chirurgies et les urgences. La comparaison de deux régions est disponible pour les chirurgies. Les graphiques d’urgence conservent les trous, présentent les périodes propres aux indicateurs et distinguent le nombre de jours enregistrés des journées avec mesure.</p>
+<p>Les scripts de visualisation et l’application relèvent du travail collectif. J’ai aussi créé la feuille de style de l’application principale, avec sa palette bleue et blanche et une présentation adaptée aux différents écrans.</p>
 </section>
 </div>
 </section>
-<section id="vérifications-documentées" class="level2">
-<h2 class="anchored" data-anchor-id="vérifications-documentées">Vérifications documentées</h2>
-<p>La fiche de validation du projet rapporte un essai local le <strong>25 novembre 2026</strong>, sous macOS 15.6.1 et R 4.3.2. Les deux onglets, la comparaison régionale, l’actualisation, la gestion d’une panne et le filtre régional ont été examinés. Le test d’actualisation rapporte la mise à jour des graphiques et des tableaux.</p>
-<p>Le lien de l’application figure dans la documentation de l’équipe. Sa disponibilité distante reste à vérifier depuis cette mise à jour du site.</p>
+<section id="vérifications-et-état-de-la-version" class="level2">
+<h2 class="anchored" data-anchor-id="vérifications-et-état-de-la-version">Vérifications et état de la version</h2>
+<p>La fiche du projet rapporte des essais locaux de l’application le <strong>25 novembre</strong>, sous macOS 15.6.1 et R 4.3.2. Les onglets, la comparaison régionale, l’actualisation, une panne et le filtre régional ont été examinés.</p>
+<p>Le <strong>10 décembre</strong>, le test de collecte a été réexécuté sous R 4.3.1 sur une copie isolée, avec des pages simulées. Les contrôles d’extraction, de date source, de reprise et de remplissage des trous passent. La description des dernières évolutions Shiny repose sur les fichiers et tests inspectés dans le dépôt local.</p>
+<p>Le lien de l’application est celui indiqué par l’équipe. Le déploiement des évolutions de décembre reste à confirmer.</p>
 </section>
-<section id="les-dernières-étapes-du-projet" class="level2">
-<h2 class="anchored" data-anchor-id="les-dernières-étapes-du-projet">Les dernières étapes du projet</h2>
+<section id="des-périodes-et-des-mesures-à-distinguer" class="level2">
+<h2 class="anchored" data-anchor-id="des-périodes-et-des-mesures-à-distinguer">Des périodes et des mesures à distinguer</h2>
+<p>Le CSV comprend un historique antérieur ajouté le 8 décembre. Sa provenance détaillée reste à préciser dans le projet. Les mesures d’occupation et de séjour sur civière commencent plus tard que celles de salle d’attente dans l’instantané inspecté.</p>
+<p>Les jours entièrement vides et les mesures manquantes sont conservés comme tels. Pour comparer les régions ou les périodes, il faut tenir compte des jours réellement renseignés et de la nature de chaque indicateur. Les délais des urgences et les listes d’attente chirurgicale décrivent des phénomènes différents.</p>
+</section>
+<section id="les-dernières-étapes" class="level2">
+<h2 class="anchored" data-anchor-id="les-dernières-étapes">Les dernières étapes</h2>
 <ul>
-<li><strong>15 novembre</strong> — révision de la collecte pour conserver le dernier passage accepté et rejeter les relevés entièrement vides.</li>
-<li><strong>23 novembre</strong> — intégration de l’actualisation GitHub, du cache et des tests dans l’application principale.</li>
-<li><strong>25 novembre</strong> — consignation des essais de l’application et de son actualisation.</li>
-<li><strong>26 novembre</strong> — mise à jour des contributions et de la documentation de l’automatisation.</li>
+<li><strong>Fin novembre et début décembre</strong> — renforcement de l’extraction, de la validation des pages et des tests de reprise.</li>
+<li><strong>7 décembre</strong> — contrôle de la date publiée par la source et distinction des journées avec ou sans mesure.</li>
+<li><strong>8 décembre</strong> — intégration de l’historique antérieur et amélioration des dates, des périodes et du nombre de jours affichés.</li>
+<li><strong>10 décembre</strong> — synchronisation du dépôt et contrôle de l’instantané utilisé pour cette présentation.</li>
 </ul>
-<p>La finalisation du projet se poursuit avec les prochains livrables et le bilan d’équipe. <a href="../pages/cours.html#le-projet-déquipe">Retrouver le projet dans le parcours du cours</a>.</p>
+<p><a href="../pages/cours.html">Retrouver les travaux de la session</a>.</p>
 
 
 </section>

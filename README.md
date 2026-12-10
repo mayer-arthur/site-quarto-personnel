@@ -1,67 +1,78 @@
 # Site Quarto personnel — Arthur Mayer
 
-Site du cours STT-6230 à l’Université Laval, automne 2026. La page [Le cours](pages/cours.qmd) rassemble les modules, les défis, les jalons et le projet. Les deux réalisations sont le [Défi 2](pages/realisations/defi-2.qmd) et la [collecte GitHub Actions](pages/realisations/github-actions.qmd).
+Ce site présente les travaux du cours STT-6230, automne 2026, à l’Université Laval. Il réunit les quatorze semaines du portfolio, les défis, le bilan final et le projet d’équipe.
 
-La page [Parcours](pages/parcours.qmd) présente quatre étapes d’apprentissage. Le cours présente les semaines 1 à 12 dans des cartes filtrables avec extraits de code et traces. Le [projet d’équipe](pages/projet.qmd) dispose d’un parcours visuel, actualisé avec la collecte corrigée et le cache Shiny. Le filtre Performance donne accès aux comparaisons de semaine 12.
+[Ouvrir le site publié](https://mayer-arthur.github.io/site-quarto-personnel/) · [Dépôt source](https://github.com/mayer-arthur/site-quarto-personnel)
 
-Le site est publié sur [GitHub Pages](https://mayer-arthur.github.io/site-quarto-personnel/). Pour le mettre à jour, régénérer `docs/`, puis inclure les sources et le rendu dans le commit et le push.
+## Réalisations présentées
 
-## Où trouver les fichiers
+| Réalisation | Page publique | Source dans le dépôt du cours |
+|---|---|---|
+| Défi 2, cardinalité des jointures et calculs | [Étude de cas](https://mayer-arthur.github.io/site-quarto-personnel/pages/realisations/defi-2.html) | Portfolio, semaine 8, bilan et rapport-defi-2.html |
+| GitHub Actions et actualisation Shiny | [Étude de cas](https://mayer-arthur.github.io/site-quarto-personnel/pages/realisations/github-actions.html) | Projet, GitAction/R, GitAction/tests, app/R et notes Quarto de GitAction et Application |
 
-| Emplacement | Contenu |
+La première réalisation inclut une démonstration interactive sur des données fictives. La seconde explique la fusion quotidienne des indicateurs, les tests de collecte et le cache de Shiny. Les justifications techniques précisent les choix, les comparaisons et leurs limites pour STT-6230.
+
+## Version et remise
+
+La mise à jour locale du **10 décembre 2026** intègre les sources suivantes.
+
+- Portfolio au commit `40709ec` du 8 décembre, avec le bilan personnel relu et trois preuves de reproduction.
+- Projet au commit `352892e` du 10 décembre, après un pull en avance rapide depuis `925d42a`.
+- Huit pages du site, quatorze cartes de semaines et sept filtres thématiques.
+
+**Commit du site à évaluer** — à renseigner lors du commit final contenant les sources et le rendu. Pour retrouver cet identifiant après le commit, exécuter `git log -1 --format=%H`, puis l’indiquer ici.
+
+Le lien du site et la trace du Défi 2 figurent déjà dans le README du portfolio. Le gabarit local indique le **16 décembre 2026 à 23 h 55** pour le site. Les modalités applicables restent celles du cours. [Consignes du site personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html)
+
+## Où modifier le site
+
+| Emplacement | Rôle |
 |---|---|
-| [index.qmd](index.qmd) | Source de la page d’accueil. |
-| [pages/](pages/) | Cours, parcours et déclaration IA. |
-| [pages/realisations/](pages/realisations/) | Sommaire, Défi 2 et GitHub Actions. |
-| [assets/interactions.js](assets/interactions.js) | Filtres des semaines et démonstration de jointure. |
-| [assets/visuels/](assets/visuels/) | Aperçus SVG des réalisations. |
-| [assets/favicon.svg](assets/favicon.svg) | Icône de l’onglet. |
-| [assets/styles.css](assets/styles.css) | Palette et mise en page du site. |
-| [atelier/](atelier/) | Prompts, agents, skills, traces et suivi. |
-| [docs/](docs/) | Site généré. Ouvrir [index.html](docs/index.html) pour le consulter. |
+| [index.qmd](index.qmd) | Accueil et présentation des travaux |
+| [pages/cours.qmd](pages/cours.qmd) | Quatorze cartes filtrables, extraits et jalons |
+| [pages/parcours.qmd](pages/parcours.qmd) | Parcours et synthèse du bilan |
+| [pages/projet.qmd](pages/projet.qmd) | Parcours visuel du projet |
+| [pages/realisations/](pages/realisations/) | Les deux études de cas |
+| [pages/declaration-ia.qmd](pages/declaration-ia.qmd) | Déclaration publique des usages de l’IA |
+| [assets/](assets/) | Style, favicon, visuels SVG et interactions JavaScript |
+| [atelier/](atelier/) | Agents, skills, prompts, sources et suivi |
+| [docs/index.html](docs/index.html) | Point d’entrée du site généré |
 
-Modifie les fichiers `.qmd` pour changer le contenu. Quarto régénère les fichiers HTML dans `docs/`.
+Les sources à modifier sont les fichiers QMD et les ressources dans assets. Le dossier docs est régénéré par Quarto.
 
-## Rendre le site
+## Rendre et publier une mise à jour
 
-Lancer `quarto render` depuis la racine, puis ouvrir `docs/index.html`. Pour un aperçu, lancer `quarto preview`. Sur ce poste, Quarto est fourni avec RStudio.
+Ouvrir le projet RStudio depuis ce dépôt, puis lancer `quarto preview` pour travailler ou `quarto render` pour produire les fichiers dans docs. Sur ce poste, Quarto est fourni avec RStudio.
 
-Si OneDrive refuse le remplacement de `docs/` ou du cache, voici la procédure PowerShell vérifiée depuis la racine.
+Le dépôt se trouve maintenant dans `Documents/SCHOOL + INTERNSHIP/site-quarto-personnel`. En cas de refus d’accès OneDrive ou d’erreur de fichier temporaire, utiliser cette copie de rendu depuis la racine du dépôt.
 
 ```powershell
-$stage = Join-Path (Get-Location).Path ('.quarto/stage-' + [guid]::NewGuid().ToString('N'))
-New-Item -ItemType Directory -Path $stage -Force | Out-Null
+$stage = Join-Path (Get-Location).Path ('.quarto/rendu-' + [guid]::NewGuid().ToString('N'))
+$renderTemp = Join-Path $stage 'temp'
+New-Item -ItemType Directory -Path $renderTemp -Force | Out-Null
 Copy-Item -LiteralPath 'index.qmd','_quarto.yml','.nojekyll','pages','assets' -Destination $stage -Recurse -Force
-& 'C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe' render $stage
-if ($LASTEXITCODE -ne 0) { throw 'Le rendu a échoué.' }
-Get-ChildItem -LiteralPath (Join-Path $stage 'docs') -Force |
-  Copy-Item -Destination 'docs' -Recurse -Force
+$previousTemp = $env:TEMP
+$previousTmp = $env:TMP
+try {
+  $env:TEMP = $renderTemp
+  $env:TMP = $renderTemp
+  & 'C:/Program Files/RStudio/resources/app/bin/quarto/bin/quarto.exe' render $stage
+  if ($LASTEXITCODE -ne 0) { throw 'Le rendu a échoué.' }
+  Get-ChildItem -LiteralPath (Join-Path $stage 'docs') -Force |
+    Copy-Item -Destination 'docs' -Recurse -Force
+} finally {
+  $env:TEMP = $previousTemp
+  $env:TMP = $previousTmp
+}
 ```
 
-Inclure les ressources des pages dans la copie si de nouveaux fichiers sont ajoutés. Si une page est retirée, vérifier que son ancien HTML ne subsiste pas dans `docs/`.
+Vérifier le site local, puis inclure les sources et docs dans le commit et le push. GitHub Pages publie la branche main, dossier /docs. Inclure les nouvelles ressources dans la copie de rendu et vérifier les anciennes sorties si une page est retirée.
 
-`docs/` contient le rendu pour GitHub Pages. Le [gabarit](atelier/site-personnel-demarrage.zip) est conservé dans l’atelier. [Attribution du gabarit](LICENSE.txt).
+## Reprendre avec les agents
 
-## Reprendre le travail
+Lire [AGENTS.md](AGENTS.md), puis utiliser l’agent [Sources](atelier/sources/AGENTS.md) pour les preuves et l’agent [Quarto](atelier/quarto/AGENTS.md) pour les pages. La skill [actualiser-parcours](atelier/quarto/actualiser-parcours/SKILL.md) guide l’ajout des semaines. Les [prompts](atelier/CONTEXTE.md), la [progression](atelier/suivi/progression.md) et l’[AI-log](atelier/suivi/ai-log.md) conservent l’état de travail.
 
-- [AGENTS.md](AGENTS.md) oriente les demandes vers l’agent Sources ou l’agent Quarto. Les prompts invoquent les rôles et leurs skills par chemin.
-- [Prompts](atelier/CONTEXTE.md) pour documenter une semaine ou développer une réalisation.
-- [Progression](atelier/suivi/progression.md), [AI-log](atelier/suivi/ai-log.md) et [registre des traces](atelier/sources/traces.md) pour retrouver l’état du travail et les preuves.
+Les dépôts voisins servent de sources. Les pulls demandés explicitement sont réalisés dans ces dépôts, puis les adaptations du site restent ici. Les données et les configurations privées du projet restent dans leur dépôt.
 
-Pour ajouter une semaine au cours et au parcours, utiliser [actualiser-parcours](atelier/quarto/actualiser-parcours/SKILL.md). Les agents présentent les changements à Arthur avant toute écriture et attendent sa validation.
-
-Les dépôts voisins du portfolio et du projet servent de sources en lecture seule.
-
-## Remise à préparer
-
-Renseigner l’adresse publique, le dépôt source et le commit à évaluer après publication. Les deux réalisations sont identifiées en haut de cette page. Le gabarit local indique le mercredi 16 décembre 2026 à 23 h 55. Les semaines 13 et 14 et le bilan personnel restent à documenter avant la remise. [Consignes du site personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html).
-
-Si Quarto affiche une erreur concernant `template.patched`, définir TEMP et TMP pour le processus de rendu dans un dossier temporaire du dépôt permet de contourner le problème observé sur ce poste. Le rendu du 13 novembre a abouti ainsi. Quarto a toutefois signalé un refus d’accès lors du nettoyage de certains fichiers temporaires.
-
-## État au 26 novembre 2026
-
-Les cartes couvrent les douze semaines documentées dans le portfolio. Les nouvelles traces portent sur le débogage, les exceptions, les comparaisons de performance, le calcul parallèle et la métaprogrammation. Le plan du jalon 3 est en préparation.
-
-Le volet projet explique désormais la conservation du dernier relevé accepté de chaque journée et l’actualisation de Shiny à partir de GitHub, avec un cache de secours. L’instantané local examiné compte 800 lignes sur 50 dates. Les essais de l’application sont rapportés d’après la fiche de validation du 25 novembre.
-
-La mise à jour du site relève de la lecture et de la synthèse des sources. Les scripts R du portfolio, la collecte et l’application ne sont pas exécutés par un rendu de ces pages. Les données du projet restent dans leur dépôt d’origine.
+[Gabarit du cours](atelier/site-personnel-demarrage.zip) · [Attribution et licence](LICENSE.txt)

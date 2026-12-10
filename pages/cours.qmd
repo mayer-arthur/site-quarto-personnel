@@ -347,7 +347,55 @@ Vérifier l’équivalence des résultats avant de comparer vectorisation, boucl
 
 La même graine permet de comparer la boucle et `replicate()`. Le calcul parallèle emploie des flux aléatoires distincts. Les résultats enregistrés le 25 novembre couvrent 500 réplications et plusieurs comparaisons de temps. Les chronométrages décrivent la machine et les conditions de cet essai.
 
-*Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux passent selon le bilan, mais la relecture personnelle reste à faire.*
+*Script de la semaine 12, partie B5, extrait. Les fonctions proportion_dans_cercle et simulation_boucle ainsi que B sont définis en amont. Les contrôles locaux ont été relancés le 8 décembre dans une copie isolée, avec deux travailleurs. Cette comparaison est retenue dans le bilan final comme approfondissement STT-6230.*
+
+</details>
+
+:::
+
+::: {.semaine-carte data-themes="r tests quarto visualisations"}
+### Semaine 13 · Défi 3 et méthodes S3 {.unlisted}
+
+::: {.semaine-themes}
+R · Tests · Quarto · Visualisations
+:::
+
+Comparer deux règles de classement et vérifier une proposition de code avec un contre-exemple. Le calcul des trois notes centrales retire une seule occurrence de chaque extrême.
+
+<details>
+<summary>Voir le code</summary>
+
+```r
+  ajustee <- apply(notes, 1L, function(votes) mean(sort(votes)[2:4]))
+```
+
+Cette ligne entre dans la fonction `palmares_jury()`, qui construit un objet S3 avec les deux scores. Les méthodes `print()` et `plot()` présentent les résultats. Le 8 décembre, le script et le rapport Quarto ont été relancés dans une copie isolée. Les assertions passent et l’objet calculé est identique au témoin.
+
+*Script du Défi 3, semaine 13, extrait du calcul des scores. La matrice notes est fournie à la fonction. La note du défi et le retour de correction restent inconnus.*
+
+</details>
+
+:::
+
+::: {.semaine-carte data-themes="r tests quarto github performance"}
+### Semaine 14 · Bilan final et reproduction {.unlisted}
+
+::: {.semaine-themes}
+R · Tests · Quarto · GitHub · Performance
+:::
+
+Relier le bilan final aux preuves de la session et vérifier les productions retenues dans des copies de travail isolées.
+
+<details>
+<summary>Voir le code</summary>
+
+```r
+      source("semaines/semaine-13/defi-3/defi-3.R", local = env13, chdir = TRUE, encoding = "UTF-8")
+```
+
+Le vérificateur prépare `env13` et une copie temporaire du portfolio avant cet appel. Le bilan du 8 décembre marque trois contrôles comme vérifiés, soit la semaine 12, le script du Défi 3 et le recalcul de son rapport Quarto. Les résultats historiques sont préservés.
+
+*Script verifier-reproductions.R, semaine 14, extrait. Les contrôles ont été exécutés par Codex avec R 4.3.1. La relecture personnelle du bilan final et de l’approfondissement est confirmée dans le plan du jalon 3. Ces preuves ne constituent pas une réexécution de tout le portfolio ni une évaluation de l’enseignant.*
 
 </details>
 
@@ -364,17 +412,19 @@ La même graine permet de comparer la boucle et `replicate()`. Le calcul parall�
 
 **Défi 2.** Les contrôles portent sur l’unicité des clés, le nombre de lignes, les données manquantes et un calcul refait indépendamment. La [réalisation détaillée](realisations/defi-2.qmd) explique comment ces contrôles ont orienté le choix de la jointure.
 
+**Défi 3.** Le travail du 2 décembre construit un classement sous forme d’objet S3 et compare deux règles de calcul. Un contre-exemple montre pourquoi il faut retirer une seule occurrence de chaque note extrême. Le script et le rapport ont été recalculés le 8 décembre dans une copie isolée. La note et le retour de correction restent inconnus.
+
 ## Les jalons du portfolio
 
 - **Semaine 3 — démarrage.** Mettre en place le portfolio et constituer les premières traces.
 - **Semaine 9 — progression.** Revenir sur les difficultés rencontrées et relier les améliorations à des preuves, comme la comparaison de mises en forme et le rendu du rapport de la semaine 7.
-- **Semaine 14 — bilan final en préparation.** Le plan du jalon 3 a été préparé le 25 novembre. Il relie les critères aux preuves disponibles, dont les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel, la sélection de l’approfondissement et les activités des semaines 13 et 14 restent à documenter.
+- **Semaine 14 — bilan final et vérifications.** Le bilan préparé le 8 décembre reprend les apprentissages déclarés et retient la comparaison de méthodes de semaine 12 pour l’approfondissement STT-6230. La relecture personnelle du bilan et de cette trace est confirmée dans le plan du jalon. Trois reproductions ciblées sont consignées avec leurs commandes et leurs journaux. Cette préparation concerne le jalon 3 du 9 décembre et ne constitue pas une note d’évaluation.
 
 ## Le projet d’équipe
 
 Le projet explore les listes d’attente chirurgicale et les délais aux urgences au Québec. La proposition du 7 octobre et la première version Shiny du 30 octobre ont été suivies d’améliorations de la collecte et de son intégration à l’application.
 
-Depuis la correction du 15 novembre, l’historique conserve le dernier passage accepté par date et par région. La contribution du 23 novembre ajoute le chargement GitHub et la conservation du dernier historique valide dans Shiny. Le guide de l’automatisation et les traces de contribution ont été actualisés le 26 novembre.
+La règle actuelle conserve la première valeur numérique finie de chaque indicateur pour chaque date et région. Les passages suivants peuvent combler les valeurs encore manquantes. L’application consulte le CSV GitHub toutes les 15 minutes pendant l’utilisation et conserve le dernier historique valide lorsqu’une actualisation échoue.
 
 [Explorer le parcours visuel du projet](projet.qmd).
 

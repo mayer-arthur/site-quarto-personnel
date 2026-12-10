@@ -21,7 +21,7 @@ Une analyse en R où le choix d’une clé de jointure change le nombre de ligne
 
 ![La collecte actualise le CSV GitHub, puis Shiny vérifie les mises à jour en conservant un cache valide.](../../assets/visuels/github-actions.svg)
 
-Une contribution au projet d’équipe qui relie la collecte automatisée, l’historique quotidien et l’actualisation des graphiques et tableaux de Shiny.
+Une contribution au projet d’équipe qui relie la collecte testée, la fusion des mesures quotidiennes et l’actualisation des graphiques et tableaux de Shiny.
 
 [Découvrir l’automatisation](github-actions.qmd)
 :::

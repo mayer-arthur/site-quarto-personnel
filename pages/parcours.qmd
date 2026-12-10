@@ -59,20 +59,20 @@ Le rapport sur les séismes m’a amené à réunir les données, le script et l
 ## Structurer, tester et mesurer
 
 ::: {.parcours-repere}
-Projet d’équipe et semaines 10 à 12 · Fiabiliser les traitements
+Projet d’équipe et semaines 10 à 14 · Relier les résultats à leurs contrôles
 :::
 
-Dans le projet d’équipe, ma contribution GitHub Actions porte sur une collecte régulière d’indicateurs d’urgence. Depuis le 15 novembre, l’historique conserve le dernier passage accepté de chaque couple date–région. L’application vérifie ensuite la disponibilité d’un CSV plus récent toutes les 15 minutes pendant son utilisation et conserve le dernier historique valide si le chargement échoue.
+Dans le projet d’équipe, ma contribution porte sur la collecte automatisée d’indicateurs d’urgence et leur actualisation dans Shiny. La règle actuelle retient la première valeur numérique finie de chaque indicateur pour chaque date et région. Les passages suivants complètent les mesures encore manquantes. L’application vérifie les données sur GitHub toutes les 15 minutes pendant son utilisation et conserve un historique valide si le chargement échoue.
 
-**Passer du diagnostic à la correction.** Les exercices de semaine 10 examinaient une fonction de départ qui gérait mal certaines valeurs manquantes et certains arguments. En semaine 11, les versions successives de `coef_asym` corrigent le nombre d’observations après retrait des `NA`, ajoutent des contrôles d’arguments et distinguent erreurs et avertissements. Le bilan rapporte une exécution complète et des contrôles locaux passants le 18 novembre. Il explique aussi la divergence d’un test historique avec la version de R utilisée.
+**Passer du diagnostic à la correction.** Les exercices de semaine 10 examinaient une fonction qui gérait mal certaines valeurs manquantes et certains arguments. En semaine 11, les versions successives de `coef_asym` corrigent le nombre d’observations après retrait des `NA`, ajoutent des contrôles d’arguments et distinguent erreurs et avertissements. Le bilan documente les contrôles locaux et explique la divergence d’un test historique avec la version de R utilisée.
 
-**Vérifier avant d’optimiser.** La semaine 12 compare plusieurs méthodes d’addition, de calcul de moyennes et de simulation. Les scripts contrôlent d’abord les résultats, puis conservent les mesures de performance. Pour la simulation, une même graine permet de comparer la boucle et `replicate()`. Le parallèle utilise des flux distincts et un nombre fixé de travailleurs.
+**Vérifier avant d’optimiser.** La semaine 12 compare plusieurs méthodes d’addition, de calcul de moyennes et de simulation. Les résultats sont contrôlés avant les chronométrages. Le calcul parallèle est plus lent pour la petite tâche mesurée. Les temps dépendent de la machine et du protocole, et les mesures concernées excluent le démarrage des processus. Cette comparaison, ses contrôles et ses limites sont retenus dans le bilan final comme approfondissement STT-6230.
 
-**Ce que cette comparaison apporte.** Le calcul parallèle a été plus lent pour la petite tâche mesurée. Les temps dépendent de la machine et du protocole, et les mesures concernées excluent le démarrage des processus. Les observations de mémoire et les essais de métaprogrammation complètent cette trace technique pour préparer le bilan final.
+**Mettre une règle à l’épreuve.** Le Défi 3 prolonge le travail sur les méthodes S3. Pour retirer une seule note minimale et une seule note maximale, le tri conserve les trois positions centrales. Un cas avec des valeurs extrêmes répétées permet de distinguer cette règle d’un filtre qui supprime toutes leurs occurrences.
 
-Les essais interactifs du débogueur et la relecture personnelle des résultats restent à poursuivre selon les bilans. Ces traces permettent de préciser les choix et leurs limites sans confondre un contrôle rapporté avec une nouvelle exécution.
+**Conserver des preuves de reproduction.** Le 8 décembre, les productions de semaine 12 et du Défi 3 ont été relancées avec R 4.3.1 dans des copies isolées. Le script de vérification conserve trois statuts vérifiés, les commandes et les journaux. Les résultats historiques sont préservés. Ces essais ciblés complètent les traces consultables et leurs limites, notamment celle du Défi 2 dont les sources et données ne sont pas réunies dans le portfolio.
 
-[Explorer la collecte GitHub Actions](realisations/github-actions.qmd) · [Retrouver les semaines 11 et 12](cours.qmd#explorer-les-semaines)
+[Explorer la collecte GitHub Actions](realisations/github-actions.qmd) · [Retrouver les dernières semaines](cours.qmd#explorer-les-semaines)
 
 :::
 
@@ -82,4 +82,4 @@ Les essais interactifs du débogueur et la relecture personnelle des résultats 
 
 Les travaux présentés s’accompagnent de leurs méthodes, de leurs contrôles et de leurs limites. Les usages significatifs de l’IA sont décrits dans la [déclaration d’utilisation](declaration-ia.qmd).
 
-La préparation du jalon 3 s’appuie désormais sur les tests de semaine 11 et les comparaisons de semaine 12. Le bilan personnel et les activités des semaines 13 et 14 restent à documenter.
+Le bilan final préparé le 8 décembre relie les apprentissages déclarés aux productions de la session. Sa relecture personnelle et celle de la trace technique retenue sont confirmées dans le plan du jalon 3. Les vérifications ciblées sont conservées séparément de cette relecture et de l’évaluation du cours.

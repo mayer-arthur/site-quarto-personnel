@@ -72,3 +72,19 @@ Vérifications de cette actualisation terminées. Huit pages générées, douze 
 ## 26 novembre 2026 — Correction de la présentation
 
 À la demande reçue, Codex a retiré l’objectif personnel attribué dans l’accueil et repris dans la conclusion du parcours. La présentation est recentrée sur les travaux du cours, les réalisations, les jalons et le projet. Les consignes des agents précisent de ne pas déduire un objectif personnel d’un bilan ponctuel.
+
+
+## 10 décembre 2026 — Finalisation du site
+
+- **Outil** — Codex, deux agents Sources et un agent Quarto.
+- **Demande** — faire les pulls du portfolio et du projet, puis compléter le site avec les nouvelles informations.
+- **Apports retenus** — cartes des semaines 13 et 14, synthèse du bilan relu, distinction des reproductions enregistrées, mise à jour de la règle de fusion, des chiffres et des périodes du projet. README de remise, provenance du Défi 2 et justification technique complétés.
+- **Vérifications des sources** — le portfolio est déjà à jour à `40709ec`. Le projet avance en fast-forward de `925d42a` à `352892e`. Les productions et les contrôles du bilan ont été lus dans leurs fichiers.
+- **Contrôle exécuté** — le test de collecte a été réexécuté par un agent dans une copie isolée, sous R 4.3.1, sans réseau. Les groupes de contrôles passent. Les exécutions du portfolio du 8 décembre et les essais Shiny du 25 novembre restent rapportés d’après leurs traces.
+- **Adaptations** — l’objectif personnel rejeté demeure absent. Les données et les configurations privées restent dans les dépôts sources. La note du Défi 3 et une évaluation du jalon 3 ne sont pas attribuées.
+- **Limites** — provenance détaillée de l’historique ajouté au projet et déploiement des dernières évolutions Shiny à confirmer. Le commit final du site reste à désigner lors de la remise.
+
+
+Contrôles finaux du 10 décembre. Huit pages ont été générées, avec quatorze cartes, sept filtres et un index de recherche couvrant les huit pages. Les 353 liens, ancres et ressources locaux ainsi que les 70 liens documentaires ont été vérifiés. Les filtres, leur remise à zéro, les états ARIA et les quatre combinaisons de la jointure passent les tests JavaScript sur DOM simulé. Les déclarations générées et le journal IA restent sans nom personnel.
+
+Les dépôts sources sont propres et synchronisés après les pulls. Le CSV a été recompté en lecture seule, avec 1 472 lignes et 92 dates, 16 régions par date et aucun doublon. Le rendu final s’est terminé sans erreur. L’inspection visuelle dans un navigateur et le déploiement des évolutions récentes de Shiny restent à confirmer. Le README identifie le commit de remise comme dernière donnée à renseigner après le commit final du site.

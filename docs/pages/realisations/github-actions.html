@@ -179,15 +179,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#contexte-et-contribution" id="toc-contexte-et-contribution" class="nav-link active" data-scroll-target="#contexte-et-contribution">Contexte et contribution</a></li>
-  <li><a href="#de-la-collecte-à-lapplication" id="toc-de-la-collecte-à-lapplication" class="nav-link" data-scroll-target="#de-la-collecte-à-lapplication">De la collecte à l’application</a></li>
-  <li><a href="#justification-technique" id="toc-justification-technique" class="nav-link" data-scroll-target="#justification-technique">Justification technique</a>
+  <li><a href="#de-la-source-à-lapplication" id="toc-de-la-source-à-lapplication" class="nav-link" data-scroll-target="#de-la-source-à-lapplication">De la source à l’application</a></li>
+  <li><a href="#justification-technique-stt-6230" id="toc-justification-technique-stt-6230" class="nav-link" data-scroll-target="#justification-technique-stt-6230">Justification technique STT-6230</a>
   <ul class="collapse">
-  <li><a href="#choisir-une-observation-quotidienne" id="toc-choisir-une-observation-quotidienne" class="nav-link" data-scroll-target="#choisir-une-observation-quotidienne">Choisir une observation quotidienne</a></li>
-  <li><a href="#valider-avant-de-remplacer" id="toc-valider-avant-de-remplacer" class="nav-link" data-scroll-target="#valider-avant-de-remplacer">Valider avant de remplacer</a></li>
+  <li><a href="#une-fusion-par-indicateur" id="toc-une-fusion-par-indicateur" class="nav-link" data-scroll-target="#une-fusion-par-indicateur">Une fusion par indicateur</a></li>
+  <li><a href="#vérifier-la-fraîcheur-de-la-source" id="toc-vérifier-la-fraîcheur-de-la-source" class="nav-link" data-scroll-target="#vérifier-la-fraîcheur-de-la-source">Vérifier la fraîcheur de la source</a></li>
+  <li><a href="#valider-le-transfert-et-préserver-le-cache" id="toc-valider-le-transfert-et-préserver-le-cache" class="nav-link" data-scroll-target="#valider-le-transfert-et-préserver-le-cache">Valider le transfert et préserver le cache</a></li>
   </ul></li>
-  <li><a href="#contrôles-de-linstantané-du-26-novembre" id="toc-contrôles-de-linstantané-du-26-novembre" class="nav-link" data-scroll-target="#contrôles-de-linstantané-du-26-novembre">Contrôles de l’instantané du 26 novembre</a></li>
-  <li><a href="#validation-de-lactualisation" id="toc-validation-de-lactualisation" class="nav-link" data-scroll-target="#validation-de-lactualisation">Validation de l’actualisation</a></li>
-  <li><a href="#traces-de-cette-contribution" id="toc-traces-de-cette-contribution" class="nav-link" data-scroll-target="#traces-de-cette-contribution">Traces de cette contribution</a></li>
+  <li><a href="#contrôles-de-linstantané-du-10-décembre" id="toc-contrôles-de-linstantané-du-10-décembre" class="nav-link" data-scroll-target="#contrôles-de-linstantané-du-10-décembre">Contrôles de l’instantané du 10 décembre</a></li>
+  <li><a href="#tests-et-portée-de-la-validation" id="toc-tests-et-portée-de-la-validation" class="nav-link" data-scroll-target="#tests-et-portée-de-la-validation">Tests et portée de la validation</a></li>
+  <li><a href="#traces-et-documentation" id="toc-traces-et-documentation" class="nav-link" data-scroll-target="#traces-et-documentation">Traces et documentation</a></li>
   </ul>
 </nav>
     </div>
@@ -197,7 +198,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">GitHub Actions et actualisation Shiny</h1>
-<p class="subtitle lead">Collecter, valider et transmettre les données à l’application</p>
+<p class="subtitle lead">Collecter, compléter et valider un historique quotidien</p>
 </div>
 
 
@@ -216,43 +217,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <section id="contexte-et-contribution" class="level2">
 <h2 class="anchored" data-anchor-id="contexte-et-contribution">Contexte et contribution</h2>
-<p>Pour le projet d’équipe, j’ai construit la collecte automatisée d’indicateurs d’urgence à partir d’Index Santé. Le script R recueille la durée en salle d’attente, la durée sur civière et le taux d’occupation pour 16 régions.</p>
-<p>Ma contribution comprend maintenant le workflow principal GitHub Actions, le script de collecte, un prototype d’actualisation, son intégration dans Shiny et deux notes Quarto qui expliquent cette chaîne.</p>
+<p>Pour le projet d’équipe, j’ai construit la collecte automatisée d’indicateurs d’urgence d’Index Santé pour 16 régions. Elle recueille la durée en salle d’attente, la durée de séjour sur civière et le taux d’occupation des civières.</p>
+<p>Ma contribution comprend le workflow principal GitHub Actions, le script et ses tests, un prototype d’actualisation, son intégration à Shiny, la feuille de style de l’application et deux notes Quarto qui expliquent la chaîne.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../assets/visuels/github-actions.svg" class="realisation-visuel img-fluid figure-img"></p>
-<figcaption>GitHub Actions déclenche la collecte. Le dernier relevé accepté alimente l’historique versionné, que Shiny vérifie régulièrement en conservant un cache valide.</figcaption>
+<figcaption>GitHub Actions collecte des mesures datées. L’historique conserve la première valeur valide de chaque indicateur, puis Shiny vérifie les mises à jour en gardant un cache valide.</figcaption>
 </figure>
 </div>
 </section>
-<section id="de-la-collecte-à-lapplication" class="level2">
-<h2 class="anchored" data-anchor-id="de-la-collecte-à-lapplication">De la collecte à l’application</h2>
+<section id="de-la-source-à-lapplication" class="level2">
+<h2 class="anchored" data-anchor-id="de-la-source-à-lapplication">De la source à l’application</h2>
 <ol type="1">
-<li>Le workflow peut être lancé manuellement et prévoit trois passages quotidiens, à <strong>3 h 55, 11 h 55 et 20 h 55</strong>, heure de Toronto.</li>
-<li>Le script rejette une collecte entièrement vide, puis place les nouvelles données avant l’historique. Après dédoublonnage, <strong>le dernier passage accepté de la journée est conservé pour chaque région</strong>.</li>
-<li>Le workflow ajoute uniquement le CSV historique à l’index Git et crée un commit si son contenu a changé.</li>
-<li>Shiny consulte le CSV GitHub à l’ouverture et toutes les <strong>15 minutes</strong> pendant l’utilisation. Une copie locale initialise les données et le dernier historique valide est conservé si une actualisation échoue.</li>
+<li>Le workflow est déclenché manuellement ou à <strong>3 h 55, 11 h 55 et 20 h 55</strong>, heure de Toronto. Une règle de concurrence évite les écritures simultanées et le test de collecte passe avant la collecte réelle.</li>
+<li>Le script vérifie la date de publication des pages et extrait les indicateurs dans les cartes principales. Une région inaccessible ou sans mesure du jour conserve des valeurs manquantes.</li>
+<li>La fusion conserve la <strong>première valeur valide de chaque indicateur par date et région</strong>. Les passages suivants complètent les mesures absentes. Le CSV est enregistré dans Git uniquement s’il change.</li>
+<li>Shiny consulte l’historique GitHub à l’ouverture et toutes les <strong>15 minutes</strong> pendant l’utilisation. La copie locale initialise le cache et le dernier historique valide reste utilisable si une actualisation échoue.</li>
 </ol>
 </section>
-<section id="justification-technique" class="level2">
-<h2 class="anchored" data-anchor-id="justification-technique">Justification technique</h2>
-<section id="choisir-une-observation-quotidienne" class="level3">
-<h3 class="anchored" data-anchor-id="choisir-une-observation-quotidienne">Choisir une observation quotidienne</h3>
-<p>La clé <strong>date–région</strong> maintient une unité simple pour l’analyse quotidienne. La correction du 15 novembre a changé l’ordre de fusion des tables pour privilégier le relevé le plus récent accepté.</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>historique <span class="ot">&lt;-</span> dplyr<span class="sc">::</span><span class="fu">bind_rows</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  nouvelles_donnees,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  historique_ancien</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Le retrait des doublons conserve ensuite la première occurrence de chaque clé dans cette table fusionnée. L’ordre de fusion détermine donc le relevé retenu. Un historique horodaté de tous les passages permettrait d’examiner les variations intrajournalières, avec une règle supplémentaire pour les agréger.</p>
+<section id="justification-technique-stt-6230" class="level2">
+<h2 class="anchored" data-anchor-id="justification-technique-stt-6230">Justification technique STT-6230</h2>
+<section id="une-fusion-par-indicateur" class="level3">
+<h3 class="anchored" data-anchor-id="une-fusion-par-indicateur">Une fusion par indicateur</h3>
+<p>La règle actuelle complète progressivement une observation quotidienne. Conserver une ligne entière dès le premier passage figerait ses trous. La remplacer entièrement à chaque passage pourrait perdre une mesure déjà disponible.</p>
+<p>Dans chaque groupe d’indicateurs, la fonction conserve les valeurs antérieures finies et utilise les nouvelles pour les autres cas.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (colonnes <span class="cf">in</span> groupes_indicateurs) {</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Le prochain passage complète les trous, avec le texte correspondant aux durées.</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  a_conserver <span class="ot">&lt;-</span> <span class="fu">is.finite</span>(observations_du_jour[[colonnes[<span class="dv">1</span>L]]])</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  nouvelles_donnees[a_conserver, colonnes] <span class="ot">&lt;-</span> observations_du_jour[a_conserver, colonnes]</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copier vers le presse-papier" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><em>Extrait de fusionner_collecte. Les observations existantes du jour ont été alignées sur les régions du nouveau passage avant cette boucle.</em></p>
+<p>La version du 15 novembre privilégiait le dernier relevé accepté. Depuis le 29 novembre, la fusion conserve la première valeur valide de chaque indicateur. Le contrôle de date ajouté le 7 décembre permet aussi d’accepter des valeurs identiques sur deux journées dont les pages sont à jour. Un historique de tous les passages horodatés offrirait une autre analyse, avec davantage de lignes et un choix d’agrégation quotidienne à définir.</p>
 </section>
-<section id="valider-avant-de-remplacer" class="level3">
-<h3 class="anchored" data-anchor-id="valider-avant-de-remplacer">Valider avant de remplacer</h3>
-<p>Le module Shiny valide le schéma du CSV, les dates, les régions attendues et l’unicité de la clé. Il rejette les mesures négatives ou non finies hors valeurs manquantes, et demande 16 régions pour la dernière journée avec au moins un indicateur numérique renseigné dans cette journée.</p>
-<p>Avant de remplacer les données affichées, il vérifie aussi que l’historique reçu ne recule pas dans le temps et ne perd aucune clé existante. En cas d’erreur, le cache reste utilisable. Le bouton manuel et les consultations automatiques partagent également une limitation des requêtes dans un même processus Shiny.</p>
+<section id="vérifier-la-fraîcheur-de-la-source" class="level3">
+<h3 class="anchored" data-anchor-id="vérifier-la-fraîcheur-de-la-source">Vérifier la fraîcheur de la source</h3>
+<p>La date de mise à jour publiée doit correspondre au jour du passage. Cette vérification permet d’accepter des valeurs identiques sur deux journées lorsque la source est effectivement à jour. L’extraction cible les cartes principales pour éviter les séries historiques présentes ailleurs dans la page.</p>
+</section>
+<section id="valider-le-transfert-et-préserver-le-cache" class="level3">
+<h3 class="anchored" data-anchor-id="valider-le-transfert-et-préserver-le-cache">Valider le transfert et préserver le cache</h3>
+<p>Le module Shiny valide les colonnes, les dates, les régions, la clé date–région et les mesures numériques. La dernière journée doit compter 16 régions. Elle peut être sans mesure lorsque l’historique contient des valeurs finies sur d’autres journées.</p>
+<p>Avant de remplacer le cache, l’application rejette aussi un fichier plus ancien ou privé d’une clé déjà connue. Elle distingue la dernière collecte, la dernière mesure disponible et les périodes représentées pour chaque indicateur.</p>
 </section>
 </section>
-<section id="contrôles-de-linstantané-du-26-novembre" class="level2">
-<h2 class="anchored" data-anchor-id="contrôles-de-linstantané-du-26-novembre">Contrôles de l’instantané du 26 novembre</h2>
+<section id="contrôles-de-linstantané-du-10-décembre" class="level2">
+<h2 class="anchored" data-anchor-id="contrôles-de-linstantané-du-10-décembre">Contrôles de l’instantané du 10 décembre</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -267,38 +275,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <tbody>
 <tr class="odd">
 <td>Nombre de lignes</td>
-<td>800</td>
+<td>1 472</td>
 </tr>
 <tr class="even">
-<td>Période de collecte</td>
-<td>Du 8 octobre au 26 novembre 2026, soit 50 dates</td>
+<td>Dates enregistrées</td>
+<td>92, du 10 septembre au 10 décembre 2026</td>
 </tr>
 <tr class="odd">
 <td>Couverture des lignes</td>
 <td>16 régions par date</td>
 </tr>
 <tr class="even">
-<td>Unicité de la clé date–région</td>
+<td>Unicité date–région</td>
 <td>Aucun doublon</td>
 </tr>
 <tr class="odd">
-<td>Complétude des mesures</td>
-<td>Les trois indicateurs sont manquants pour les 50 lignes de Mauricie et Centre-du-Québec</td>
+<td>Journées entièrement sans mesure</td>
+<td>29 et 30 novembre, 1er, 5 et 6 décembre</td>
+</tr>
+<tr class="even">
+<td>Mauricie et Centre-du-Québec</td>
+<td>Trois indicateurs absents sur les 92 dates</td>
 </tr>
 </tbody>
 </table>
-<p>Le rejet des collectes entièrement vides protège l’historique contre un échec global d’extraction. La couverture des lignes et la complétude des indicateurs demandent des contrôles distincts, car un relevé partiellement renseigné peut être accepté.</p>
+<p>Le CSV a été élargi le 8 décembre avec 448 lignes correspondant à 28 journées antérieures au 8 octobre. Sa période complète décrit donc un historique intégré. La provenance détaillée de cette extension reste à documenter dans le projet.</p>
+<p>Les mesures de salle d’attente sont renseignées dès septembre dans cet instantané. Le séjour sur civière et l’occupation commencent en octobre. Les comparaisons doivent utiliser les périodes où les indicateurs sont effectivement disponibles.</p>
 </section>
-<section id="validation-de-lactualisation" class="level2">
-<h2 class="anchored" data-anchor-id="validation-de-lactualisation">Validation de l’actualisation</h2>
-<p>La fiche de validation du projet rapporte des essais locaux le <strong>25 novembre</strong>, dont l’actualisation des graphiques et tableaux, une panne simulée et le filtre régional. Le script de test est conservé avec l’application. Pendant cette mise à jour du site, le contrôle porte sur les fichiers et l’instantané CSV local.</p>
+<section id="tests-et-portée-de-la-validation" class="level2">
+<h2 class="anchored" data-anchor-id="tests-et-portée-de-la-validation">Tests et portée de la validation</h2>
+<p>Le test de collecte vérifie des pages simulées, leur date, les pannes régionales, les journées fraîches aux valeurs identiques, la conservation des premières valeurs et le remplissage des trous. Sa réexécution isolée du <strong>10 décembre</strong>, sous R 4.3.1, se termine avec succès et préserve le CSV du projet.</p>
+<p>Les essais Shiny du <strong>25 novembre</strong> sont rapportés dans la fiche de validation. Les tests plus récents du dépôt couvrent notamment une nouvelle journée sans mesure, les périodes affichées, le cache et la panne. Ils ont été inspectés pendant cette mise à jour du site.</p>
 </section>
-<section id="traces-de-cette-contribution" class="level2">
-<h2 class="anchored" data-anchor-id="traces-de-cette-contribution">Traces de cette contribution</h2>
+<section id="traces-et-documentation" class="level2">
+<h2 class="anchored" data-anchor-id="traces-et-documentation">Traces et documentation</h2>
 <ul>
-<li>Le guide du dossier GitAction explique le script et son workflow.</li>
-<li>La note Quarto du dossier Application explique la lecture GitHub et l’actualisation de Shiny.</li>
-<li>Les commits <code>9e0cd4b</code> du 15 novembre, <code>86af8c5</code> du 23 novembre et <code>ca86eb2</code> du 26 novembre retracent les évolutions de la collecte, de l’intégration et de la documentation.</li>
+<li><strong>Collecte principale</strong> — script et tests dans les dossiers GitAction/R et GitAction/tests, avec le guide Quarto GitAction/explication_collecte.qmd.</li>
+<li><strong>Actualisation</strong> — module app/R/donnees_urgences.R et tests de l’application.</li>
+<li><strong>Documentation</strong> — note Application/explication_automatisation.qmd, fiche de validation et contributions de l’équipe.</li>
+<li><strong>Évolutions récentes</strong> — contrôle de date dans le commit <code>d44d243</code> du 7 décembre et intégration de l’historique dans <code>7bff0d2</code> du 8 décembre.</li>
 </ul>
 <p><a href="../../pages/projet.html">Explorer le projet d’équipe</a>.</p>
 

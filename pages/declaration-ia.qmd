@@ -45,3 +45,10 @@ Les extraits de code ont été rapprochés des scripts. Le comptage de l’insta
 
 
 La présentation de l’accueil et la conclusion du parcours ont ensuite été corrigées à la demande reçue pour retirer un objectif personnel attribué par Codex. Les textes décrivent les travaux et leur organisation.
+
+
+## Finalisation du site — 10 décembre 2026
+
+Codex, deux agents Sources et un agent Quarto ont actualisé le site à partir des dépôts synchronisés. Les apports conservés sont les cartes des dernières semaines, la synthèse du bilan, la provenance des réalisations et la mise à jour de l’automatisation du projet.
+
+Les bilans, les extraits et les résultats enregistrés ont été rapprochés des sources. Un agent a réexécuté le test de collecte sous R 4.3.1 dans une copie isolée, avec des pages simulées. Les reproductions du portfolio réalisées le 8 décembre et les essais Shiny documentés le 25 novembre sont présentés comme des contrôles rapportés. Les textes distinguent ces vérifications et leurs limites.

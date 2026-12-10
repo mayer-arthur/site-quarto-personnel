@@ -56,3 +56,29 @@ L’agent Sources a examiné séparément le portfolio et le projet en lecture s
 | Lien d’application | Projet `app/README.md` | Adresse https://ninivecv.shinyapps.io/appShiny/ documentée. L’outil web n’a pas pu l’ouvrir le 26 novembre. Disponibilité distante non confirmée pendant cette séance. |
 
 Les extraits des cartes 11 et 12 viennent des scripts de leurs semaines. Les données du projet et les fichiers de configuration privés ne sont pas recopiés dans le site.
+
+
+## Finalisation du 10 décembre 2026
+
+Les dépôts sont maintenant dans Documents/SCHOOL + INTERNSHIP. Le pull du portfolio confirme le commit `40709ec`, déjà à jour. Le projet a avancé de `925d42a` à `352892e` et ne présente aucune modification locale après le pull.
+
+### Portfolio et bilan
+
+- `semaines/semaine-13/README.md` et `defi-3/` documentent le Défi 3 du 2 décembre, le contre-exemple sur les extrêmes répétés, l’objet S3 et les méthodes d’affichage. La note reste inconnue.
+- `semaines/semaine-14/README.md`, `docs/bilan-final.md` et `docs/preparation-jalon-3.md` documentent le bilan du 8 décembre. Le commit `40709ec` confirme la relecture personnelle et le choix de la comparaison de méthodes de semaine 12 pour l’approfondissement STT-6230.
+- `semaines/semaine-14/resultats/20261208-130044-44845ce6667c/bilan.csv` conserve trois statuts VERIFIE, pour la semaine 12, le script du Défi 3 et son rendu Quarto. Les exécutions ont eu lieu sous R 4.3.1 dans des copies temporaires. Leur HTML n’a pas fait l’objet d’une inspection visuelle complète.
+- Le Défi 2 reste inchangé et consultable dans le HTML de semaine 8. Ses sources et données ne sont toujours pas réunies dans le portfolio.
+
+### Projet et collecte courante
+
+- `docs/GitAction/R/collecte_indexsante.R` vérifie la date des pages, cible leurs cartes principales et fusionne les mesures par indicateur. La première valeur finie de chaque indicateur du jour est conservée et les passages suivants complètent les trous. Cette entrée remplace la règle de dernier passage décrite au 26 novembre.
+- `docs/GitAction/tests/verifier_collecte.R` a été réexécuté le 10 décembre par l’agent Sources dans une copie isolée sous R 4.3.1, sans réseau ni écriture dans le CSV source. Les quatre groupes de contrôles passent avec un code de sortie 0.
+- `.github/workflows/collecte-urgences.yml` ajoute une concurrence par branche, exécute le test avant la collecte et n’enregistre que les changements du CSV.
+- L’instantané CSV au commit `352892e` comprend 1 472 lignes, 92 dates du 10 septembre au 10 décembre et 16 régions par date, sans doublon date–région. Les journées du 29 et 30 novembre, du 1er, du 5 et du 6 décembre sont entièrement sans mesure. Mauricie et Centre-du-Québec n’a aucune des trois mesures sur les 92 dates.
+- L’ajout historique du commit `7bff0d2` du 8 décembre apporte 448 lignes, soit 28 dates antérieures au 8 octobre. La provenance détaillée de ces lignes reste à expliquer dans le projet. La période du CSV ne prouve pas un fonctionnement du workflow depuis septembre.
+- `app/R/donnees_urgences.R` accepte une dernière journée sans mesure si elle compte 16 régions et si l’historique contient au moins une mesure finie. Les historiques anciens ou tronqués sont toujours rejetés, le cache est préservé et les dates de collecte et de mesure sont distinguées.
+- Les essais Shiny restent ceux rapportés le 25 novembre dans `docs/validation.md`. Les tests plus récents de l’application ont été inspectés, sans être relancés pendant cette séance. Les métadonnées de déploiement examinées ne confirment pas le redéploiement des modifications de décembre.
+
+### Remise du site
+
+Le gabarit local demande deux réalisations, une justification technique approfondie, une déclaration IA et les liens et le commit d’évaluation dans le README. La page officielle reste à confirmer en ligne. L’échéance conservée est celle du gabarit, le 16 décembre à 23 h 55. Le commit d’évaluation doit être fixé après le commit final du site.

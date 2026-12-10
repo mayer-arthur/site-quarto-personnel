@@ -6,10 +6,11 @@
 - [x] Rédiger les deux études de cas à partir des traces retenues.
 - [x] Installer dans le dépôt les consignes des agents, leurs skills et les prompts de reprise.
 - [x] Rendre les sept pages avec Quarto 1.5.57 et vérifier 158 liens et ressources HTML, les liens Markdown et les métadonnées des deux skills.
-- [ ] Compléter la chronologie pour les semaines 13 et 14 et documenter les prochains livrables du projet.
-- [ ] Ajouter les détails de présentation qu’Arthur veut rendre publics et relire les études de cas dans sa voix.
+- [x] Compléter les cartes des semaines 13 et 14 et intégrer les dernières traces du projet.
+- [x] Compléter les pages à partir des travaux et du bilan personnel documentés, sans objectif personnel ajouté.
 - [ ] Vérifier les consignes officielles et les liens que le site pourra rendre publics.
-- [ ] Préparer la remise quand le site sera prêt. Le README contient l’URL, le dépôt source et les pages des réalisations. Le commit à évaluer reste à renseigner. Le README du portfolio contient maintenant le lien du site et la trace du Défi 2.
+- [x] Formaliser dans le README les liens du site, du dépôt source, des deux réalisations et leurs traces d’origine.
+- [ ] Renseigner le commit du site à évaluer après le commit final et vérifier la version publiée.
 
 ## Organisation des fichiers
 
@@ -58,3 +59,15 @@ Vérifications de cette actualisation terminées. Huit pages générées, douze 
 ## 26 novembre 2026 — Présentation corrigée
 
 L’accueil et la conclusion du parcours présentent désormais les travaux et les prochaines étapes. L’objectif personnel non validé a été retiré et les consignes des agents ont été précisées.
+
+
+## 10 décembre 2026 — Contenu de fin de session
+
+Les quatorze semaines sont intégrées. Le Défi 3 et le bilan final complètent le parcours. L’approfondissement retenu et la relecture personnelle sont documentés dans le portfolio au 8 décembre, ainsi que les trois reproductions ciblées.
+
+Le projet décrit les indicateurs conservés progressivement, les contrôles de fraîcheur des pages et les périodes distinctes. Les limites de l’historique intégré et du déploiement récent sont explicites. Le README formalise les deux réalisations et leurs sources. La prochaine action de remise est le choix du commit final puis la vérification de la version publiée.
+
+
+Contrôles finaux du 10 décembre. Huit pages ont été générées, avec quatorze cartes, sept filtres et un index de recherche couvrant les huit pages. Les 353 liens, ancres et ressources locaux ainsi que les 70 liens documentaires ont été vérifiés. Les filtres, leur remise à zéro, les états ARIA et les quatre combinaisons de la jointure passent les tests JavaScript sur DOM simulé. Les déclarations générées et le journal IA restent sans nom personnel.
+
+Les dépôts sources sont propres et synchronisés après les pulls. Le CSV a été recompté en lecture seule, avec 1 472 lignes et 92 dates, 16 régions par date et aucun doublon. Le rendu final s’est terminé sans erreur. L’inspection visuelle dans un navigateur et le déploiement des évolutions récentes de Shiny restent à confirmer. Le README identifie le commit de remise comme dernière donnée à renseigner après le commit final du site.
