@@ -88,3 +88,7 @@ Vérifications de cette actualisation terminées. Huit pages générées, douze 
 Contrôles finaux du 10 décembre. Huit pages ont été générées, avec quatorze cartes, sept filtres et un index de recherche couvrant les huit pages. Les 353 liens, ancres et ressources locaux ainsi que les 70 liens documentaires ont été vérifiés. Les filtres, leur remise à zéro, les états ARIA et les quatre combinaisons de la jointure passent les tests JavaScript sur DOM simulé. Les déclarations générées et le journal IA restent sans nom personnel.
 
 Les dépôts sources sont propres et synchronisés après les pulls. Le CSV a été recompté en lecture seule, avec 1 472 lignes et 92 dates, 16 régions par date et aucun doublon. Le rendu final s’est terminé sans erreur. L’inspection visuelle dans un navigateur et le déploiement des évolutions récentes de Shiny restent à confirmer. Le README identifie le commit de remise comme dernière donnée à renseigner après le commit final du site.
+
+## 10 décembre 2026 — Commit et envoi demandés
+
+Le commit 2478ec37ee52abeb08dd95bf74986b866aa84f9a conserve les sources et le rendu final. Le README référence cette version pour la remise. Un second commit documentaire enregistre son identifiant avant l’envoi demandé sur GitHub.

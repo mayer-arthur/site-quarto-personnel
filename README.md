@@ -21,7 +21,7 @@ La mise à jour locale du **10 décembre 2026** intègre les sources suivantes.
 - Projet au commit `352892e` du 10 décembre, après un pull en avance rapide depuis `925d42a`.
 - Huit pages du site, quatorze cartes de semaines et sept filtres thématiques.
 
-**Commit du site à évaluer** — à renseigner lors du commit final contenant les sources et le rendu. Pour retrouver cet identifiant après le commit, exécuter `git log -1 --format=%H`, puis l’indiquer ici.
+**Commit du site à évaluer** — [2478ec37ee52abeb08dd95bf74986b866aa84f9a](https://github.com/mayer-arthur/site-quarto-personnel/commit/2478ec37ee52abeb08dd95bf74986b866aa84f9a), créé le 10 décembre 2026. Il contient les sources et le rendu de la version complète. Le commit documentaire suivant consigne cette référence.
 
 Le lien du site et la trace du Défi 2 figurent déjà dans le README du portfolio. Le gabarit local indique le **16 décembre 2026 à 23 h 55** pour le site. Les modalités applicables restent celles du cours. [Consignes du site personnel](https://aureliennicosiaulaval.github.io/programmation-pour-la-science-des-donnees/site-personnel.html)
 

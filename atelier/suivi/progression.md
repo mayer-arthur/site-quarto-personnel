@@ -10,7 +10,8 @@
 - [x] Compléter les pages à partir des travaux et du bilan personnel documentés, sans objectif personnel ajouté.
 - [ ] Vérifier les consignes officielles et les liens que le site pourra rendre publics.
 - [x] Formaliser dans le README les liens du site, du dépôt source, des deux réalisations et leurs traces d’origine.
-- [ ] Renseigner le commit du site à évaluer après le commit final et vérifier la version publiée.
+- [x] Renseigner le commit du site à évaluer dans le README.
+- [ ] Vérifier la version publique après son déploiement.
 
 ## Organisation des fichiers
 
